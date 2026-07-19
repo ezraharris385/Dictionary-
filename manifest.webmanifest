@@ -1,0 +1,12 @@
+{
+  "name": "DealDex — Finance & Markets Knowledge Hub",
+  "short_name": "DealDex",
+  "description": "Your pocket dictionary for finance terms, formulas, companies, markets, and roles.",
+  "start_url": ".",
+  "display": "standalone",
+  "background_color": "#0f172a",
+  "theme_color": "#0f172a",
+  "icons": [
+    { "src": "assets/logo.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}
