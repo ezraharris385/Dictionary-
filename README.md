@@ -28,6 +28,14 @@ Plus:
 - 💾 **Export / import JSON** to back up or sync between phone and computer
 - 📱 **Installable PWA** — works offline once loaded
 
+## Two modes
+
+- **Local mode (default)** — zero setup: profiles with PIN lock, data on the device, sync via export/import. Works the moment you deploy.
+- **Cloud mode** — real accounts: email/password login that works on every device, a shared
+  workspace you can invite people into (editor / read-only), ~500 MB free storage, and Dexter
+  running through a secure proxy so members never need an API key. One 15-minute setup on
+  Supabase's free tier — see **[SETUP.md](SETUP.md)**. Flip on by filling in `js/config.js`.
+
 ## Getting started
 
 ### Option A — GitHub Pages (recommended)

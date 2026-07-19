@@ -75,6 +75,34 @@ const Store = (() => {
     return listProfiles().find((p) => p.id === id) || null;
   }
 
+  // Cloud mode: log in as a device-cached profile tied to the cloud user,
+  // so all existing pages work unchanged on top of cloud-synced data.
+  function cloudSession(userId, name) {
+    const profiles = listProfiles();
+    let p = profiles.find((x) => x.id === 'cloud_' + userId);
+    if (!p) {
+      p = { id: 'cloud_' + userId, name, salt: '', pinHash: null, cloud: true, created: now() };
+      profiles.push(p);
+      writeJSON(PROFILES_KEY, profiles);
+    } else if (p.name !== name) {
+      p.name = name;
+      writeJSON(PROFILES_KEY, profiles);
+    }
+    localStorage.setItem(SESSION_KEY, p.id);
+    resetCache();
+    return p;
+  }
+
+  // Replace library sections/pins with the cloud copy (cloud is source of
+  // truth on login); chat history and device-only settings stay local.
+  function seedCloud(sections, pins, settings) {
+    const d = getData();
+    for (const s of SECTIONS) d[s] = sections[s] || [];
+    d.pins = pins || [];
+    d.settings = Object.assign({}, d.settings, settings || {});
+    save();
+  }
+
   function deleteProfile(profileId) {
     writeJSON(PROFILES_KEY, listProfiles().filter((p) => p.id !== profileId));
     localStorage.removeItem('dd_data_' + profileId);
@@ -124,6 +152,16 @@ const Store = (() => {
     cacheFor = null;
   }
 
+  // ---------- change hook (cloud write-through) ----------
+  let onChange = null; // set by cloud.js: receives {kind:'upsert'|'delete'|'prefs', ...}
+  function setOnChange(fn) { onChange = fn; }
+  function emit(op) { if (onChange) { try { onChange(op); } catch { /* never block UI */ } } }
+  function prefsOp() {
+    const d = getData();
+    const { apiKey, ...safeSettings } = d.settings; // API key never leaves the device
+    return { kind: 'prefs', pins: d.pins, settings: safeSettings };
+  }
+
   // ---------- CRUD ----------
   function list(section) {
     return getData()[section] || [];
@@ -140,6 +178,7 @@ const Store = (() => {
     entry.updated = now();
     d[section].push(entry);
     save();
+    emit({ kind: 'upsert', section, entry });
     return entry;
   }
 
@@ -148,6 +187,7 @@ const Store = (() => {
     if (!e) return null;
     Object.assign(e, patch, { updated: now() });
     save();
+    emit({ kind: 'upsert', section, entry: e });
     return e;
   }
 
@@ -156,6 +196,8 @@ const Store = (() => {
     d[section] = d[section].filter((e) => e.id !== id);
     d.pins = d.pins.filter((p) => !(p.section === section && p.id === id));
     save();
+    emit({ kind: 'delete', section, id });
+    emit(prefsOp());
   }
 
   // ---------- pins ----------
@@ -165,6 +207,7 @@ const Store = (() => {
     if (i >= 0) d.pins.splice(i, 1);
     else d.pins.push({ section, id });
     save();
+    emit(prefsOp());
     return i < 0;
   }
   function isPinned(section, id) {
@@ -193,6 +236,7 @@ const Store = (() => {
   function saveSettings(patch) {
     Object.assign(getData().settings, patch);
     save();
+    emit(prefsOp());
   }
 
   // ---------- docs log ----------
@@ -284,6 +328,7 @@ const Store = (() => {
   return {
     SECTIONS, uid, now,
     listProfiles, createProfile, login, logout, currentProfile, deleteProfile, resetCache,
+    cloudSession, seedCloud, setOnChange,
     list, get, add, update, remove,
     togglePin, isPinned,
     chatHistory, pushChat, clearChat,

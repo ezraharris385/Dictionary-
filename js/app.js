@@ -88,11 +88,101 @@
   // ------------------------------------------------------------------
   // boot / login
   // ------------------------------------------------------------------
-  function boot() {
+  const isCloud = () => typeof Cloud !== 'undefined' && Cloud.enabled();
+  const canEdit = () => !isCloud() || Cloud.canEdit();
+
+  async function boot() {
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('sw.js').catch(() => {});
     }
-    Store.currentProfile() ? showApp() : showLogin();
+    window.__ddToast = toast;
+    if (!isCloud()) {
+      Store.currentProfile() ? showApp() : showLogin();
+      return;
+    }
+    // cloud mode
+    document.body.innerHTML = `<div id="loginScreen"><div class="login-card">
+      <img class="biglogo" src="assets/logo.svg" alt=""><h1>DealDex</h1>
+      <div class="tagline">Connecting to your cloud…</div></div></div><div id="toastRoot"></div>`;
+    try {
+      await Cloud.init();
+    } catch (err) {
+      // offline / CDN unreachable: fall back to the cached copy if we have one
+      const cached = Store.currentProfile();
+      if (cached && cached.cloud) {
+        toast('Offline — using this device\'s cached copy. Changes sync when back online.', '');
+        showApp();
+        return;
+      }
+      document.body.innerHTML = `<div id="loginScreen"><div class="login-card">
+        <img class="biglogo" src="assets/logo.svg" alt=""><h1>DealDex</h1>
+        <div class="tagline">Couldn't reach the cloud (${esc(err.message)}).</div>
+        <button class="btn primary" onclick="location.reload()">Retry</button></div></div><div id="toastRoot"></div>`;
+      return;
+    }
+    Cloud.currentUser() ? startCloudSession() : showCloudAuth();
+  }
+
+  function showCloudAuth(mode = 'signin') {
+    const signin = mode === 'signin';
+    document.body.innerHTML = `
+      <div id="loginScreen">
+        <div class="login-card">
+          <img class="biglogo" src="assets/logo.svg" alt="DealDex logo">
+          <h1>DealDex</h1>
+          <div class="tagline">Your pocket dex for CRE, deals &amp; markets.</div>
+          <div style="text-align:left">
+            ${signin ? '' : `<label class="fld"><span>Your name</span><input class="input" id="caName" placeholder="Ezra"></label>`}
+            <label class="fld"><span>Email</span><input class="input" id="caEmail" type="email" autocomplete="email"></label>
+            <label class="fld"><span>Password</span><input class="input" id="caPw" type="password" autocomplete="${signin ? 'current-password' : 'new-password'}"></label>
+          </div>
+          <button class="btn primary" id="caGo" style="width:100%">${signin ? 'Sign in' : 'Create account'}</button>
+          <button class="btn ghost" id="caSwap" style="width:100%;margin-top:8px">${signin ? 'New here? Create an account' : 'Have an account? Sign in'}</button>
+          <div class="small muted" style="margin-top:16px">One account works on all your devices. Invited to someone's workspace? Sign up with the invited email address.</div>
+        </div>
+      </div>
+      <div id="toastRoot"></div>`;
+    $('#caSwap').addEventListener('click', () => showCloudAuth(signin ? 'signup' : 'signin'));
+    const go = async () => {
+      const email = $('#caEmail').value.trim();
+      const pw = $('#caPw').value;
+      if (!email || !pw) return toast('Email and password are required.', 'err');
+      const btn = $('#caGo');
+      btn.disabled = true; btn.textContent = 'Working…';
+      try {
+        if (signin) {
+          await Cloud.signIn(email, pw);
+        } else {
+          const name = $('#caName').value.trim() || email.split('@')[0];
+          const { needsConfirmation } = await Cloud.signUp(name, email, pw);
+          if (needsConfirmation) {
+            toast('Check your email to confirm your account, then sign in.', 'ok');
+            showCloudAuth('signin');
+            return;
+          }
+        }
+        await startCloudSession();
+      } catch (err) {
+        toast(err.message, 'err');
+        btn.disabled = false; btn.textContent = signin ? 'Sign in' : 'Create account';
+      }
+    };
+    $('#caGo').addEventListener('click', go);
+    $('#caPw').addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  }
+
+  async function startCloudSession() {
+    try {
+      const boot = await Cloud.bootstrap();
+      Store.cloudSession(Cloud.currentUser().id, boot.displayName);
+      Store.seedCloud(boot.sections, boot.pins, boot.settings);
+      Store.setOnChange((op) => Cloud.mirror(op));
+      showApp();
+    } catch (err) {
+      toast(err.message, 'err');
+      await Cloud.signOut();
+      showCloudAuth();
+    }
   }
 
   function showLogin() {
@@ -112,7 +202,7 @@
       <div id="toastRoot"></div>`;
 
     const listEl = $('#profileList');
-    const profiles = Store.listProfiles();
+    const profiles = Store.listProfiles().filter((p) => !p.cloud);
     if (!profiles.length) {
       listEl.innerHTML = `<div class="muted small" style="margin-bottom:10px">No profiles yet — create one to get started.</div>`;
     }
@@ -192,7 +282,10 @@
           <nav class="side" id="sideNav"></nav>
           <div class="side-footer">
             <div class="who">👤 ${esc(p.name)}</div>
-            <button class="btn sm" id="lockBtn">Lock / switch</button>
+            ${isCloud() && Cloud.currentWorkspace()
+              ? `<div class="small muted" style="margin-bottom:6px">☁️ ${esc(Cloud.currentWorkspace().name)} · ${esc(Cloud.currentRole() || '')}</div>`
+              : ''}
+            <button class="btn sm" id="lockBtn">${isCloud() ? 'Sign out' : 'Lock / switch'}</button>
           </div>
         </aside>
         <div id="main">
@@ -221,8 +314,15 @@
       tabbar.appendChild(b);
     }
 
-    $('#lockBtn').addEventListener('click', () => { Store.logout(); Store.resetCache(); AI.stopSpeaking(); showLogin(); });
-    $('#quickAddBtn').addEventListener('click', quickAddMenu);
+    $('#lockBtn').addEventListener('click', async () => {
+      AI.stopSpeaking();
+      Store.logout();
+      Store.resetCache();
+      if (isCloud()) { await Cloud.signOut(); showCloudAuth(); }
+      else showLogin();
+    });
+    if (canEdit()) $('#quickAddBtn').addEventListener('click', quickAddMenu);
+    else $('#quickAddBtn').classList.add('hidden');
     wireSearch();
     go('dashboard');
   }
@@ -380,11 +480,11 @@
         <div><h1>${meta.ico} ${meta.label}</h1>
           <div class="sub">${items.length} ${items.length === 1 ? 'entry' : 'entries'}${filterTag ? ` · tag: ${esc(filterTag)} <button class="btn sm ghost" id="clearTag">✕ clear</button>` : ''}</div>
         </div>
-        <button class="btn primary" id="addBtn">＋ Add ${meta.one}</button>
+        ${canEdit() ? `<button class="btn primary" id="addBtn">＋ Add ${meta.one}</button>` : ''}
       </div>
       <div class="${section === 'markets' ? '' : 'grid cols2'}" id="list"></div>`;
 
-    $('#addBtn').addEventListener('click', () => entryForm(section));
+    if (canEdit()) $('#addBtn').addEventListener('click', () => entryForm(section));
     if (filterTag) $('#clearTag').addEventListener('click', () => renderSection(section));
 
     const list = $('#list');
@@ -569,8 +669,7 @@
         <div style="display:flex;gap:8px;flex-wrap:wrap">
           <button class="btn" id="pinBtn">${pinned ? '📌 Unpin' : '📌 Pin'}</button>
           <button class="btn" id="askBtn">🤖 Ask Dexter</button>
-          <button class="btn" id="editBtn">✏️ Edit</button>
-          <button class="btn danger" id="delBtn">🗑</button>
+          ${canEdit() ? '<button class="btn" id="editBtn">✏️ Edit</button><button class="btn danger" id="delBtn">🗑</button>' : ''}
         </div>
       </div>
       <div id="detailBody"></div>`;
@@ -586,13 +685,15 @@
       go('chat');
       setTimeout(() => askDexter(q), 100);
     });
-    $('#editBtn').addEventListener('click', () => entryForm(section, e));
-    $('#delBtn').addEventListener('click', () => {
-      if (!confirm(`Delete "${Store.entryTitle(section, e)}"? This can't be undone.`)) return;
-      Store.remove(section, id);
-      toast('Deleted', 'ok');
-      go(section);
-    });
+    if (canEdit()) {
+      $('#editBtn').addEventListener('click', () => entryForm(section, e));
+      $('#delBtn').addEventListener('click', () => {
+        if (!confirm(`Delete "${Store.entryTitle(section, e)}"? This can't be undone.`)) return;
+        Store.remove(section, id);
+        toast('Deleted', 'ok');
+        go(section);
+      });
+    }
 
     const body = $('#detailBody');
     if (section === 'markets') return renderMarketDetail(body, e);
@@ -1205,25 +1306,49 @@
 
       <div class="card">
         <h3 style="margin-bottom:10px">🤖 Dexter (AI agent)</h3>
+        ${isCloud() ? `
+        <div class="small muted" style="margin-bottom:10px">
+          ☁️ Dexter runs through your workspace's secure proxy — members don't need their own API key.
+          The Anthropic key lives only in your Supabase project's secrets.
+        </div>` : `
         <label class="fld"><span>Anthropic API key</span>
-          <input class="input mono" id="apiKeyIn" type="password" value="${esc(s.apiKey || '')}" placeholder="sk-ant-…"></label>
+          <input class="input mono" id="apiKeyIn" type="password" value="${esc(s.apiKey || '')}" placeholder="sk-ant-…"></label>`}
         <label class="fld"><span>Model</span>
           <select class="input" id="modelIn">
             ${['claude-sonnet-5', 'claude-opus-4-8', 'claude-haiku-4-5-20251001']
               .map((mo) => `<option ${s.model === mo ? 'selected' : ''}>${mo}</option>`).join('')}
           </select></label>
-        <div class="small muted" style="margin-bottom:10px">
+        ${isCloud() ? '' : `<div class="small muted" style="margin-bottom:10px">
           Your key is stored only in this browser and sent only to Anthropic's API.
           Get one at <a href="https://console.anthropic.com" target="_blank" rel="noopener">console.anthropic.com</a>.
-        </div>
+        </div>`}
         <button class="btn primary" id="saveAiBtn">Save AI settings</button>
         <button class="btn" id="testAiBtn">Test connection</button>
       </div>
 
+      ${isCloud() ? `
+      <div class="card">
+        <h3 style="margin-bottom:10px">☁️ Workspace — ${esc(Cloud.currentWorkspace().name)}</h3>
+        <div class="small muted" style="margin-bottom:10px">Your role: <b>${esc(Cloud.currentRole() || '')}</b>. Everyone below shares this library across all their devices.</div>
+        <div id="memberList" class="small muted">Loading members…</div>
+        ${Cloud.currentRole() === 'owner' ? `
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:flex-end">
+          <label class="fld" style="flex:2;min-width:180px;margin:0"><span>Invite by email</span>
+            <input class="input" id="invEmail" type="email" placeholder="teammate@firm.com"></label>
+          <label class="fld" style="flex:1;min-width:110px;margin:0"><span>Role</span>
+            <select class="input" id="invRole"><option value="editor">editor</option><option value="viewer">viewer</option></select></label>
+          <button class="btn primary" id="invBtn">Invite</button>
+        </div>
+        <div class="small muted" style="margin-top:8px">They sign up with that email at this same site URL and land in your workspace automatically.</div>
+        <div id="inviteList" style="margin-top:8px"></div>` : ''}
+      </div>` : ''}
+
       <div class="card">
         <h3 style="margin-bottom:10px">💾 Backup & sync</h3>
         <div class="small muted" style="margin-bottom:10px">
-          Data lives on this device. To sync phone ↔ computer: export here, then import on the other device (merge keeps both sides' entries).
+          ${isCloud()
+            ? 'Your library lives in the cloud and syncs automatically — exports here are optional backups (and the way to bring in data from local-mode DealDex).'
+            : 'Data lives on this device. To sync phone ↔ computer: export here, then import on the other device (merge keeps both sides\' entries).'}
         </div>
         <button class="btn" id="exportBtn">⬇️ Export data (JSON)</button>
         <button class="btn" id="importMergeBtn">⬆️ Import & merge</button>
@@ -1242,12 +1367,18 @@
         <button class="btn danger" id="deleteProfileBtn">Delete this profile & all its data</button>
       </div>`;
 
+    const aiPatch = () => {
+      const patch = { model: $('#modelIn').value };
+      const keyIn = $('#apiKeyIn');
+      if (keyIn) patch.apiKey = keyIn.value.trim();
+      return patch;
+    };
     $('#saveAiBtn').addEventListener('click', () => {
-      Store.saveSettings({ apiKey: $('#apiKeyIn').value.trim(), model: $('#modelIn').value });
+      Store.saveSettings(aiPatch());
       toast('AI settings saved ✓', 'ok');
     });
     $('#testAiBtn').addEventListener('click', async () => {
-      Store.saveSettings({ apiKey: $('#apiKeyIn').value.trim(), model: $('#modelIn').value });
+      Store.saveSettings(aiPatch());
       const btn = $('#testAiBtn');
       btn.disabled = true; btn.textContent = 'Testing…';
       try {
@@ -1279,6 +1410,15 @@
       if (!f) return;
       try {
         const res = Store.importAll(await f.text(), importMode);
+        if (isCloud()) {
+          // push the whole (post-import) library to the cloud so other devices/members see it
+          toast('Import done — syncing to cloud…', 'ok');
+          for (const section of Store.SECTIONS) {
+            for (const entry of Store.list(section)) {
+              await Cloud.mirror({ kind: 'upsert', section, entry });
+            }
+          }
+        }
         toast(res.mode === 'replace' ? 'Data replaced ✓' : `Merged ${res.added} new entries ✓`, 'ok');
         go('dashboard');
       } catch (err) { toast('Import failed: ' + err.message, 'err'); }
@@ -1286,13 +1426,80 @@
     });
 
     $('#clearChatBtn2').addEventListener('click', () => { Store.clearChat(); toast('Chat cleared', 'ok'); });
-    $('#deleteProfileBtn').addEventListener('click', () => {
-      if (!confirm(`Delete profile "${p.name}" and ALL its data? This cannot be undone.`)) return;
-      if (!confirm('Really sure? Export a backup first if in doubt.')) return;
-      Store.deleteProfile(p.id);
-      Store.resetCache();
-      showLogin();
-    });
+    const delBtn = $('#deleteProfileBtn');
+    if (isCloud()) {
+      // cloud data belongs to the workspace — deleting it is a Supabase dashboard action
+      delBtn.classList.add('hidden');
+    } else {
+      delBtn.addEventListener('click', () => {
+        if (!confirm(`Delete profile "${p.name}" and ALL its data? This cannot be undone.`)) return;
+        if (!confirm('Really sure? Export a backup first if in doubt.')) return;
+        Store.deleteProfile(p.id);
+        Store.resetCache();
+        showLogin();
+      });
+    }
+
+    if (isCloud()) loadWorkspacePanel();
+  }
+
+  async function loadWorkspacePanel() {
+    const memberList = $('#memberList');
+    if (!memberList) return;
+    const isOwner = Cloud.currentRole() === 'owner';
+    try {
+      const members = await Cloud.listMembers();
+      memberList.innerHTML = '';
+      for (const m of members) {
+        const row = el(`<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)">
+          <div><b>${esc(m.display_name || m.email)}</b> <span class="small muted">${esc(m.email)}</span></div>
+          <div style="display:flex;gap:6px;align-items:center">
+            <span class="chip ${m.role === 'owner' ? 'teal' : 'indigo'}">${esc(m.role)}</span>
+            ${isOwner && m.role !== 'owner' ? `<button class="btn sm ghost" data-uid="${esc(m.user_id)}" title="remove">✕</button>` : ''}
+          </div></div>`);
+        const rm = row.querySelector('[data-uid]');
+        if (rm) rm.addEventListener('click', async () => {
+          if (!confirm(`Remove ${m.email} from the workspace?`)) return;
+          try { await Cloud.removeMember(m.user_id); toast('Removed', 'ok'); loadWorkspacePanel(); }
+          catch (err) { toast(err.message, 'err'); }
+        });
+        memberList.appendChild(row);
+      }
+    } catch (err) {
+      memberList.textContent = 'Could not load members: ' + err.message;
+    }
+
+    if (!isOwner) return;
+    const invBtn = $('#invBtn');
+    if (invBtn && !invBtn.dataset.wired) {
+      invBtn.dataset.wired = '1';
+      invBtn.addEventListener('click', async () => {
+        const email = $('#invEmail').value.trim();
+        if (!email) return toast('Enter an email to invite.', 'err');
+        try {
+          await Cloud.invite(email, $('#invRole').value);
+          $('#invEmail').value = '';
+          toast(`Invited ${email} ✓ — tell them to sign up at this site with that email.`, 'ok');
+          loadWorkspacePanel();
+        } catch (err) { toast(err.message, 'err'); }
+      });
+    }
+    const invList = $('#inviteList');
+    if (invList) {
+      try {
+        const invites = await Cloud.listInvites();
+        invList.innerHTML = invites.length ? '<div class="small muted" style="margin-top:4px">Pending invites:</div>' : '';
+        for (const inv of invites) {
+          const row = el(`<div class="small" style="display:flex;justify-content:space-between;align-items:center;padding:4px 0">
+            <span>${esc(inv.email)} <span class="chip">${esc(inv.role)}</span></span>
+            <button class="btn sm ghost">revoke</button></div>`);
+          row.querySelector('button').addEventListener('click', async () => {
+            await Cloud.revokeInvite(inv.id); loadWorkspacePanel();
+          });
+          invList.appendChild(row);
+        }
+      } catch { /* non-fatal */ }
+    }
   }
 
   // ------------------------------------------------------------------

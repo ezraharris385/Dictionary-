@@ -9,7 +9,12 @@
 const AI = (() => {
   const API_URL = 'https://api.anthropic.com/v1/messages';
 
+  function cloudMode() {
+    return typeof Cloud !== 'undefined' && Cloud.enabled() && !!Cloud.currentUser();
+  }
+
   function ready() {
+    if (cloudMode()) return true; // AI runs through the workspace's secure proxy
     return !!(Store.settings().apiKey || '').trim();
   }
 
@@ -39,6 +44,9 @@ const AI = (() => {
   // ---------- core API call ----------
   async function callClaude(messages, { system = systemPrompt(), maxTokens = 1500 } = {}) {
     const { apiKey, model } = Store.settings();
+    if (cloudMode()) {
+      return Cloud.dexter({ messages, system, maxTokens, model });
+    }
     if (!apiKey) throw new Error('No API key set. Add your Anthropic API key in Settings to enable Dexter.');
     const res = await fetch(API_URL, {
       method: 'POST',
