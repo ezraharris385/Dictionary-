@@ -36,6 +36,21 @@ Plus:
   running through a secure proxy so members never need an API key. One 15-minute setup on
   Supabase's free tier — see **[SETUP.md](SETUP.md)**. Flip on by filling in `js/config.js`.
 
+## Sellable plans
+
+DealDex is built to be commercialized. Every account has two independent levers, chosen at sign-up:
+
+| Lever | Options |
+|---|---|
+| **Team size** | **Solo** (1 seat, no invites) · **Team** (multiple seats, invite editors/viewers) |
+| **Content** | **Blank** (start empty) · **Preloaded** (seeded with a curated ~190-entry CRE starter library) |
+
+That's three sellable tiers out of the box — solo-blank, team, and preloaded — priced however you choose.
+Owners can set plans by hand (for testing, comps, or invite-only beta) or wire **Stripe Checkout** for
+automatic billing; a webhook flips the plan on payment. The **CRE Starter Pack** ([`content/cre-starter-pack.json`](content/cre-starter-pack.json))
+ships ~190 fact-checked entries: definitions, formulas (with Excel modeling), company profiles, major
+markets, and career roles. All setup steps are in **[SETUP.md](SETUP.md)**.
+
 ## Getting started
 
 ### Option A — GitHub Pages (recommended)
@@ -83,13 +98,19 @@ offline use. Anthropic Messages API called directly from the browser.
 ## Files
 
 ```
-index.html            app entry
-css/style.css         theme & layout
-js/store.js           profiles, PIN login, data, search, export/import
-js/charts.js          dependency-free canvas charts
-js/ai.js              Dexter: chat, voice, document analysis, extraction
-js/app.js             UI: pages, forms, dashboards, review & confirm flow
-assets/logo.svg       logo
-manifest.webmanifest  PWA manifest
-sw.js                 offline cache
+index.html                     app entry
+css/style.css                  theme & layout
+js/config.js                   cloud + Stripe config (empty = local mode)
+js/store.js                    profiles, PIN login, data, search, export/import
+js/cloud.js                    Supabase: auth, workspaces, plans, seats, sync, AI proxy
+js/content.js                  CRE starter-pack loader & seeding
+js/charts.js                   dependency-free canvas charts
+js/ai.js                       Dexter: chat, voice, document analysis, extraction
+js/app.js                      UI: pages, forms, dashboards, plan chooser, review flow
+content/cre-starter-pack.json  the ~190-entry curated CRE library
+assets/logo.svg                logo
+manifest.webmanifest           PWA manifest
+sw.js                          offline cache
+supabase/migrations/*.sql      database schema (run in Supabase)
+supabase/functions/*           Dexter AI proxy + Stripe checkout/webhook
 ```

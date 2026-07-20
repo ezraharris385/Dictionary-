@@ -69,19 +69,14 @@ const Cloud = (() => {
     // convert any pending invites for this email into memberships
     try { await client.rpc('accept_pending_invites'); } catch { /* non-fatal */ }
 
-    // find my workspaces (RLS limits to memberships); create one if none
-    let { data: wss, error } = await client.from('workspaces').select('*').order('created_at');
+    // find my workspaces (RLS limits to memberships)
+    const { data: wss, error } = await client.from('workspaces').select('*').order('created_at');
     if (error) throw new Error('Could not load workspaces: ' + error.message);
     if (!wss || !wss.length) {
-      const { data: created, error: cErr } = await client
-        .from('workspaces')
-        .insert({ name: `${displayName}'s Dex`, owner: user.id })
-        .select()
-        .single();
-      if (cErr) throw new Error('Could not create workspace: ' + cErr.message);
-      wss = [created];
+      // No workspace yet → the app shows the plan chooser, which calls createWorkspace().
+      return { needsSetup: true, displayName };
     }
-    workspace = wss[0]; // v2 scaffold: first workspace; multi-workspace switcher can come later
+    workspace = wss[0]; // first workspace; multi-workspace switcher can come later
 
     const { data: r } = await client.rpc('member_role', { ws: workspace.id });
     role = r || (workspace.owner === user.id ? 'owner' : 'viewer');
@@ -181,6 +176,14 @@ const Cloud = (() => {
     return data || [];
   }
   async function invite(email, inviteRole) {
+    if (workspace.plan === 'solo') {
+      throw new Error('Solo plan is single-user. Upgrade to a Team plan to invite people.');
+    }
+    // client-side seat check (server enforces it too)
+    const [members, invites] = await Promise.all([listMembers(), listInvites()]);
+    if (members.length + invites.length >= (workspace.seat_limit || 1)) {
+      throw new Error(`All ${workspace.seat_limit} seats are used. Upgrade the plan or remove a member/invite to add someone.`);
+    }
     const { error } = await client.from('invites').insert({
       workspace_id: workspace.id, email: email.trim(), role: inviteRole, invited_by: user.id
     });
@@ -193,6 +196,81 @@ const Cloud = (() => {
     const { error } = await client.from('workspace_members')
       .delete().eq('workspace_id', workspace.id).eq('user_id', userId);
     if (error) throw new Error(error.message);
+  }
+
+  // ---------- workspace creation & plans ----------
+  const SEATS = { solo: 1, team: 5 }; // default seats per plan (owner counts as one)
+
+  async function createWorkspace({ name, plan, seatLimit, seeded }) {
+    if (!user) throw new Error('Not signed in.');
+    const displayName = (user.user_metadata && user.user_metadata.display_name) || user.email.split('@')[0];
+    const { data, error } = await client.from('workspaces').insert({
+      name: name || `${displayName}'s Dex`,
+      owner: user.id,
+      plan: plan || 'solo',
+      seat_limit: seatLimit || SEATS[plan] || 1,
+      seeded: false
+    }).select().single();
+    if (error) throw new Error('Could not create workspace: ' + error.message);
+    workspace = data;
+    role = 'owner';
+    return data;
+  }
+
+  // Bulk-insert seed rows ([{section, entry}]) into the current workspace.
+  async function seedEntries(rowList, onProgress) {
+    if (!workspace) throw new Error('No workspace.');
+    const payload = rowList.map(({ section, entry }) => {
+      const { id, created, updated, ...data } = entry;
+      return { id, workspace_id: workspace.id, section, name: entry.name || entry.title || '(untitled)', data };
+    });
+    const CHUNK = 50;
+    let done = 0;
+    for (let i = 0; i < payload.length; i += CHUNK) {
+      const slice = payload.slice(i, i + CHUNK);
+      const { error } = await client.from('entries').upsert(slice);
+      if (error) throw new Error('Seeding failed: ' + error.message);
+      done += slice.length;
+      if (onProgress) onProgress(done, payload.length);
+    }
+    try { await client.rpc('mark_seeded', { ws: workspace.id }); workspace.seeded = true; } catch { /* non-fatal */ }
+    return done;
+  }
+
+  // Owner: set plan directly (manual / dev / comp — no Stripe needed).
+  async function setPlan(plan, seats) {
+    const { error } = await client.rpc('set_plan', { ws: workspace.id, new_plan: plan, new_seats: seats || null });
+    if (error) throw new Error(error.message);
+    workspace.plan = plan;
+    workspace.seat_limit = seats || SEATS[plan] || 1;
+  }
+
+  // Start Stripe Checkout (requires the 'checkout' edge function + price IDs in config).
+  async function startCheckout(plan) {
+    const priceId = (cfg.stripePrices || {})[plan];
+    if (!priceId) throw new Error('No Stripe price configured for the ' + plan + ' plan (set it in js/config.js).');
+    const { data: sess } = await client.auth.getSession();
+    const res = await fetch(cfg.supabaseUrl + '/functions/v1/checkout', {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        apikey: cfg.supabaseAnonKey,
+        Authorization: 'Bearer ' + sess.session.access_token
+      },
+      body: JSON.stringify({
+        workspaceId: workspace.id,
+        priceId,
+        successUrl: location.href.split('#')[0],
+        cancelUrl: location.href.split('#')[0]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.url) throw new Error(data.error || 'Could not start checkout.');
+    location.href = data.url; // redirect to Stripe
+  }
+
+  function stripeConfigured() {
+    return !!(cfg.stripePrices && (cfg.stripePrices.solo || cfg.stripePrices.team));
   }
 
   // ---------- Dexter proxy ----------
@@ -222,6 +300,7 @@ const Cloud = (() => {
     signUp, signIn, signOut,
     currentUser, currentWorkspace, currentRole, canEdit,
     bootstrap, mirror, flushPending,
+    createWorkspace, seedEntries, setPlan, startCheckout, stripeConfigured,
     listMembers, listInvites, invite, revokeInvite, removeMember,
     dexter
   };

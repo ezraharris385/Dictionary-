@@ -17,5 +17,13 @@
 
 window.DEALDEX_CONFIG = {
   supabaseUrl: '',      // e.g. 'https://abcdefgh.supabase.co'
-  supabaseAnonKey: ''   // e.g. 'eyJhbGciOiJIUzI1NiIs...'
+  supabaseAnonKey: '',  // e.g. 'eyJhbGciOiJIUzI1NiIs...'
+
+  // Optional — only needed to sell plans with Stripe Checkout (see SETUP.md).
+  // Leave empty and owners can still set plans manually in Settings.
+  // Values are Stripe Price IDs (price_...). The anon key + these are safe to commit.
+  stripePrices: {
+    solo: '',   // e.g. 'price_123solo'
+    team: ''    // e.g. 'price_456team'
+  }
 };

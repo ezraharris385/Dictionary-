@@ -1,0 +1,2579 @@
+{
+  "name": "CRE Starter Pack",
+  "version": 1,
+  "sections": {
+    "terms": [
+      {
+        "name": "Gross Lease",
+        "definition": "A lease structure in which the tenant pays a single, all-inclusive rent and the landlord covers operating expenses such as taxes, insurance, and maintenance out of that rent. The tenant's cost is predictable, while the landlord bears the risk of rising expenses. Pure gross leases are most common in older office and some industrial contexts and are frequently modified in practice.",
+        "whenToUse": "Reference it when comparing lease economics across buildings or when a tenant wants budget certainty and is willing to pay a premium for it.",
+        "excel": "Modeled as a single rent line with landlord-paid expenses subtracted to reach NOI; no expense reimbursement line.",
+        "tags": [
+          "leasing",
+          "lease-structure"
+        ]
+      },
+      {
+        "name": "Net Lease",
+        "definition": "A lease in which the tenant pays base rent plus some or all of the property's operating expenses, categorized as single net (taxes), double net (taxes and insurance), or triple net (taxes, insurance, and maintenance/CAM). The 'net' refers to expenses passed through net of base rent. Net structures shift expense risk from landlord to tenant.",
+        "whenToUse": "Use when structuring or underwriting leases where operating cost pass-throughs matter, especially in retail and industrial.",
+        "excel": "Base rent plus reimbursement lines for the netted expense categories; net leases typically produce cleaner NOI with fewer landlord-borne costs.",
+        "tags": [
+          "leasing",
+          "lease-structure"
+        ]
+      },
+      {
+        "name": "Triple Net (NNN)",
+        "definition": "A net lease in which the tenant is responsible for base rent plus its proportionate share of property taxes, insurance, and common area maintenance, leaving the landlord with minimal operating responsibility. In a true absolute NNN lease the tenant also bears structural and roof obligations. NNN assets are prized for stable, predictable, bond-like cash flow.",
+        "whenToUse": "Central to single-tenant retail, industrial, and net-lease investment sales where credit tenancy drives value.",
+        "excel": "Base rent with full expense reimbursement; underwriting focuses on rent, escalations, term, and tenant credit rather than expense volatility.",
+        "institutional": "Net-lease REITs and funds underwrite primarily to tenant credit, lease term, and rent escalations, often treating the asset like a fixed-income instrument.",
+        "tags": [
+          "leasing",
+          "lease-structure",
+          "net-lease"
+        ]
+      },
+      {
+        "name": "Modified Gross Lease",
+        "definition": "A hybrid lease in which rent is largely inclusive of expenses but certain costs, such as janitorial, utilities, or increases over a base year, are passed through to the tenant. It sits between full gross and net structures and its exact terms are heavily negotiated. Definitions vary by market, so the specific expense split must always be read from the lease.",
+        "whenToUse": "Common in multi-tenant office; reference when normalizing lease comps that use different expense conventions.",
+        "excel": "Blend of fixed rent and partial reimbursement lines; requires care to avoid double-counting expenses.",
+        "tags": [
+          "leasing",
+          "lease-structure"
+        ]
+      },
+      {
+        "name": "Full-Service Gross Lease",
+        "definition": "An office lease in which quoted rent includes essentially all operating expenses, including utilities and janitorial, for a stated base year. Tenants typically reimburse only their share of expense increases above that base year going forward. It is the dominant quoting convention in many office markets.",
+        "whenToUse": "Use when comparing office rents; full-service quotes must be adjusted to compare against net quotes.",
+        "excel": "Single rent line plus an expense-recovery line capturing growth over the base year.",
+        "tags": [
+          "leasing",
+          "office",
+          "lease-structure"
+        ]
+      },
+      {
+        "name": "Base Year",
+        "definition": "The reference year, usually the first year of a lease, whose operating expense level the landlord absorbs; the tenant reimburses only its share of expenses exceeding that base. It effectively caps the landlord's expense exposure at the base-year amount. Base-year selection and gross-up provisions materially affect future reimbursements.",
+        "whenToUse": "Critical in full-service and modified gross office leases when negotiating or auditing expense pass-throughs.",
+        "excel": "A base-year expense figure is fixed, and reimbursements equal current expenses minus that base times the tenant's pro-rata share.",
+        "tags": [
+          "leasing",
+          "office",
+          "expense-recovery"
+        ]
+      },
+      {
+        "name": "Expense Stop",
+        "definition": "A fixed dollar amount of operating expenses (often per square foot) that the landlord agrees to pay; the tenant reimburses any expenses above that stop. It functions like a base year but is expressed as a set figure rather than an actual year's costs. Stops give both parties clarity on where pass-throughs begin.",
+        "whenToUse": "Used in office and some industrial leases as an alternative to a base year for allocating expense growth.",
+        "excel": "Reimbursement equals (actual expenses per SF minus the stop) times tenant SF, floored at zero.",
+        "tags": [
+          "leasing",
+          "expense-recovery"
+        ]
+      },
+      {
+        "name": "CAM (Common Area Maintenance)",
+        "definition": "The costs of operating and maintaining shared areas of a property, such as parking lots, lobbies, landscaping, and lighting, which tenants reimburse on a pro-rata basis. CAM can be billed on a pro-rata, fixed, or capped basis and is a frequent point of negotiation and audit. Administrative fees and exclusions are commonly negotiated.",
+        "whenToUse": "Central to retail and multi-tenant leasing; scrutinized during lease negotiation, reconciliation, and due diligence.",
+        "excel": "Modeled as a reimbursement line tied to a pool of recoverable expenses allocated by pro-rata share.",
+        "tags": [
+          "leasing",
+          "expense-recovery",
+          "retail"
+        ]
+      },
+      {
+        "name": "Load Factor (Add-On Factor)",
+        "definition": "The percentage uplift applied to a tenant's usable square footage to account for its share of common areas, producing rentable square footage. A 15 percent load factor means rentable SF is 1.15 times usable SF. It directly affects rent paid relative to space actually occupied.",
+        "whenToUse": "Used when comparing space efficiency across buildings and when reconciling quoted rentable rent to usable area.",
+        "excel": "Rentable SF equals usable SF times (1 plus load factor); rent is charged on rentable SF.",
+        "tags": [
+          "leasing",
+          "office",
+          "measurement"
+        ]
+      },
+      {
+        "name": "Usable vs Rentable SF",
+        "definition": "Usable square footage is the space a tenant can physically occupy, while rentable square footage adds a proportionate share of building common areas. Rent is charged on rentable SF, so the two figures differ by the load factor. Measurement standards such as BOMA govern how each is calculated.",
+        "whenToUse": "Essential when evaluating true space efficiency, negotiating rent, and comparing buildings with different common-area loads.",
+        "excel": "Both figures appear in space schedules; rent flows off rentable SF while headcount and layout planning use usable SF.",
+        "tags": [
+          "leasing",
+          "office",
+          "measurement"
+        ]
+      },
+      {
+        "name": "Tenant Improvement (TI) Allowance",
+        "definition": "A landlord-funded contribution, usually stated per rentable square foot, toward building out or customizing a tenant's space. Amounts vary with market conditions, lease term, and tenant credit, and unused allowance is often forfeited or converted to rent abatement. TI is a key concession that affects the landlord's net effective rent.",
+        "whenToUse": "Negotiated in nearly every office and retail deal; central to comparing headline rent against true landlord economics.",
+        "excel": "Modeled as an upfront leasing cost that reduces net cash flow and effective rent; often amortized in NER calculations.",
+        "institutional": "Large owners underwrite TI against a target net effective rent and standardized per-SF budgets.",
+        "tags": [
+          "leasing",
+          "concessions",
+          "capital"
+        ]
+      },
+      {
+        "name": "Letter of Intent (LOI)",
+        "definition": "A preliminary, usually non-binding document outlining the principal business terms of a lease or purchase before drafting definitive documents. It signals serious intent and frames negotiation of rent, term, price, and key contingencies. Certain provisions like confidentiality or exclusivity may be expressly binding.",
+        "whenToUse": "Used early in leasing and acquisitions to align on major terms before incurring legal and diligence costs.",
+        "tags": [
+          "leasing",
+          "transactions",
+          "legal"
+        ]
+      },
+      {
+        "name": "Base Rent vs Effective Rent",
+        "definition": "Base rent is the stated contractual rent, while effective rent (net effective rent) reflects base rent adjusted for concessions such as free rent and TI over the lease term. Effective rent reveals the landlord's true economics, which are often well below headline base rent. It is the correct basis for comparing competing deals.",
+        "whenToUse": "Use net effective rent to compare lease proposals and to underwrite the real yield of a leasing decision.",
+        "excel": "NER is computed by netting concessions and free rent from the base rent stream, often on a present-value or straight-line basis.",
+        "tags": [
+          "leasing",
+          "economics",
+          "concessions"
+        ]
+      },
+      {
+        "name": "Free Rent / Concessions",
+        "definition": "Periods of abated or reduced rent and other inducements landlords grant to attract tenants, especially in soft markets or for long leases. Concessions also include TI, moving allowances, and lease buyouts. They lower effective rent while preserving a higher headline base rent for comp and valuation purposes.",
+        "whenToUse": "Evaluated whenever negotiating leases or normalizing rent comps in different market conditions.",
+        "excel": "Free months are modeled as zero-rent periods; concessions reduce net cash flow and effective rent.",
+        "tags": [
+          "leasing",
+          "concessions",
+          "economics"
+        ]
+      },
+      {
+        "name": "Escalations (Bumps)",
+        "definition": "Contractual increases in base rent over the lease term, expressed as fixed percentages, fixed dollar amounts, or indexed to CPI. Escalations protect landlord income against inflation and rising costs. The structure and frequency of bumps materially affect lease value and underwriting.",
+        "whenToUse": "Reviewed in every lease and modeled to project the rent stream and residual value.",
+        "excel": "Applied as annual or periodic growth factors to the base rent line over the term.",
+        "tags": [
+          "leasing",
+          "economics"
+        ]
+      },
+      {
+        "name": "Percentage Rent",
+        "definition": "Additional retail rent calculated as a percentage of a tenant's gross sales above a stated breakpoint. It lets landlords share in a tenant's success beyond the fixed base rent. The breakpoint may be natural (base rent divided by the percentage) or an artificial negotiated figure.",
+        "whenToUse": "Common in retail, especially malls and anchored centers; underwritten where tenant sales productivity is strong.",
+        "excel": "Modeled as a percentage applied to projected sales exceeding the breakpoint, added to base rent.",
+        "tags": [
+          "leasing",
+          "retail",
+          "economics"
+        ]
+      },
+      {
+        "name": "Co-Tenancy",
+        "definition": "A lease clause allowing a tenant to reduce rent, or in some cases terminate, if key anchors or a minimum occupancy threshold are not maintained. It protects tenants who rely on center-wide traffic generated by anchors. Co-tenancy failures can cascade and materially impair a center's income.",
+        "whenToUse": "Critical in retail leasing and diligence, especially in centers dependent on anchor draw.",
+        "institutional": "Large retail owners map co-tenancy triggers across the rent roll to quantify cascade risk during underwriting.",
+        "tags": [
+          "leasing",
+          "retail",
+          "risk"
+        ]
+      },
+      {
+        "name": "Exclusive Use",
+        "definition": "A lease provision granting a tenant the sole right to conduct a specified use or sell certain merchandise within a property. It protects the tenant from direct competition but constrains the landlord's future leasing. Overlapping exclusives can create defaults, so they must be tracked carefully.",
+        "whenToUse": "Negotiated in retail leasing and reviewed in diligence to confirm the landlord can lease remaining space as planned.",
+        "tags": [
+          "leasing",
+          "retail",
+          "legal"
+        ]
+      },
+      {
+        "name": "SNDA (Subordination, Non-Disturbance and Attornment)",
+        "definition": "A tri-party agreement among tenant, landlord, and lender that subordinates the lease to the mortgage while assuring the tenant its lease will not be disturbed upon foreclosure, in exchange for the tenant attorning to the new owner. It balances lender priority with tenant security. Institutional tenants routinely require an SNDA before occupancy.",
+        "whenToUse": "Executed in leasing and financing to align lender, landlord, and tenant rights, especially for large or long-term tenants.",
+        "tags": [
+          "leasing",
+          "legal",
+          "debt"
+        ]
+      },
+      {
+        "name": "Estoppel Certificate",
+        "definition": "A tenant-signed statement confirming key lease facts such as rent, term, security deposit, and the absence of landlord defaults, relied upon by lenders and buyers. It prevents the tenant from later asserting terms inconsistent with the certificate. Estoppels are a standard closing condition in sales and financings.",
+        "whenToUse": "Collected during acquisition and loan due diligence to verify the rent roll and lease status.",
+        "tags": [
+          "leasing",
+          "legal",
+          "due-diligence"
+        ]
+      },
+      {
+        "name": "Holdover",
+        "definition": "A situation where a tenant remains in possession after lease expiration without a renewal, typically triggering elevated holdover rent, often 150 to 200 percent of the prior rate. Holdover terms deter overstaying and compensate the landlord for lost re-leasing flexibility. Whether a tenancy at sufferance or a new periodic tenancy arises depends on the lease and local law.",
+        "whenToUse": "Reviewed when leases near expiration and when assessing re-leasing or redevelopment timing risk.",
+        "tags": [
+          "leasing",
+          "legal"
+        ]
+      },
+      {
+        "name": "Sublease vs Assignment",
+        "definition": "In a sublease the original tenant transfers part or all of its space to a subtenant while remaining liable under the master lease, whereas an assignment transfers the entire leasehold interest to a new tenant. Assignments may or may not release the original tenant depending on the lease. Both typically require landlord consent.",
+        "whenToUse": "Relevant when tenants downsize or exit space and when evaluating sublease supply as a market indicator.",
+        "tags": [
+          "leasing",
+          "legal"
+        ]
+      },
+      {
+        "name": "ROFR / ROFO",
+        "definition": "A right of first refusal (ROFR) lets a holder match a bona fide third-party offer, while a right of first offer (ROFO) requires the owner to offer the asset or space to the holder before marketing it. ROFOs are generally less encumbering to a sale process than ROFRs. Both appear in leases for expansion space and in ownership agreements for the property itself.",
+        "whenToUse": "Negotiated in leasing for expansion rights and in partnerships and sales; flagged in diligence as a potential impediment to a clean sale.",
+        "tags": [
+          "leasing",
+          "legal",
+          "transactions"
+        ]
+      },
+      {
+        "name": "Work Letter",
+        "definition": "The lease exhibit specifying how tenant space will be built out, including the allocation of costs, base building versus tenant work, allowances, and construction responsibilities and timelines. It governs the buildout mechanics that the TI allowance funds. Ambiguity in a work letter is a common source of delivery disputes.",
+        "whenToUse": "Drafted alongside the lease whenever tenant improvements are involved.",
+        "excel": "Underlies the timing and amount of TI outlays modeled as leasing costs.",
+        "tags": [
+          "leasing",
+          "construction",
+          "legal"
+        ]
+      },
+      {
+        "name": "Going-In Cap Rate",
+        "definition": "The ratio of a property's first-year (in-place or forward) net operating income to its purchase price, expressing the unlevered initial yield. A lower going-in cap rate implies a higher price relative to current income. It is the primary shorthand for pricing income-producing assets.",
+        "whenToUse": "Used to price acquisitions and to compare deals against market benchmarks.",
+        "excel": "Computed as Year 1 NOI divided by purchase price near the top of an underwriting model.",
+        "tags": [
+          "capital-markets",
+          "valuation",
+          "returns"
+        ]
+      },
+      {
+        "name": "Exit (Terminal) Cap Rate",
+        "definition": "The capitalization rate assumed to value a property at sale, applied to forward NOI at the end of the hold period. It is typically underwritten above the going-in rate to reflect asset aging and conservatism. Small changes in exit cap materially swing projected returns.",
+        "whenToUse": "Set when underwriting a sale to estimate residual value and IRR.",
+        "excel": "Residual value equals the year-after-exit NOI divided by the terminal cap rate, less selling costs.",
+        "institutional": "Investment committees often mandate an exit cap spread above going-in to enforce conservative residual assumptions.",
+        "tags": [
+          "capital-markets",
+          "valuation",
+          "returns"
+        ]
+      },
+      {
+        "name": "Price Per SF",
+        "definition": "Purchase price divided by rentable square footage, a normalized metric for comparing assets across a market. It is often benchmarked against replacement cost to gauge basis. Useful as a sanity check independent of income assumptions.",
+        "whenToUse": "Used in office, industrial, and retail comps and to compare cost basis versus new construction.",
+        "excel": "Total price divided by total SF, shown alongside cap rate and price per unit.",
+        "tags": [
+          "capital-markets",
+          "valuation",
+          "metrics"
+        ]
+      },
+      {
+        "name": "Price Per Unit (Per Door)",
+        "definition": "Purchase price divided by the number of apartment units, the standard normalization metric in multifamily. It enables quick comparison across deals independent of rent levels. Often paired with price per SF and cap rate for a fuller picture.",
+        "whenToUse": "Central to multifamily acquisitions and comps.",
+        "excel": "Total price divided by unit count, displayed with cap rate and per-SF pricing.",
+        "tags": [
+          "capital-markets",
+          "valuation",
+          "multifamily",
+          "metrics"
+        ]
+      },
+      {
+        "name": "Stabilized Value",
+        "definition": "The estimated value of a property once it reaches normalized, market-level occupancy and income, as opposed to its current as-is condition. It is the target endpoint for value-add and development business plans. The gap between as-is and stabilized value reflects the execution and lease-up risk being underwritten.",
+        "whenToUse": "Used in value-add and development underwriting to frame the upside and to size construction or bridge financing.",
+        "excel": "Stabilized NOI divided by an exit or stabilized cap rate, compared against total project cost.",
+        "tags": [
+          "capital-markets",
+          "valuation",
+          "value-add"
+        ]
+      },
+      {
+        "name": "BOV (Broker Opinion of Value)",
+        "definition": "A broker's estimate of a property's likely sale value, prepared to win listings or advise owners, typically supported by comps and a pricing analysis. Unlike an appraisal, it is not a formal, regulated valuation. Owners use BOVs to test the market before committing to a sale.",
+        "whenToUse": "Requested by owners considering a sale or recapitalization and by brokers pitching an assignment.",
+        "tags": [
+          "capital-markets",
+          "valuation",
+          "brokerage"
+        ]
+      },
+      {
+        "name": "Offering Memorandum (OM)",
+        "definition": "The marketing document prepared by a seller's broker that presents a property's investment thesis, financials, rent roll, market data, and business plan to prospective buyers. It frames the seller's narrative and pricing expectations. Buyers treat it as a starting point to be independently verified in diligence.",
+        "whenToUse": "Distributed to launch a sale process; buyers use it to screen and to build initial underwriting.",
+        "tags": [
+          "capital-markets",
+          "transactions",
+          "brokerage"
+        ]
+      },
+      {
+        "name": "Call for Offers",
+        "definition": "A structured deadline in a marketed sale by which interested buyers submit initial bids, usually as non-binding LOIs. It creates competitive tension and lets the seller compare pricing and terms simultaneously. A shortlist is then advanced to further rounds.",
+        "whenToUse": "Used by sell-side brokers to run a competitive process and set a bid deadline.",
+        "tags": [
+          "capital-markets",
+          "transactions",
+          "brokerage"
+        ]
+      },
+      {
+        "name": "Best and Final",
+        "definition": "A round in a competitive sale process where shortlisted bidders submit their highest, most complete offers with minimal remaining contingencies. It follows an initial call for offers and is meant to extract maximum price and certainty. Winners are typically selected on a blend of price, terms, and closing certainty.",
+        "whenToUse": "Encountered in the final stage of a competitive bid process.",
+        "tags": [
+          "capital-markets",
+          "transactions",
+          "brokerage"
+        ]
+      },
+      {
+        "name": "Hard vs Soft Deposit",
+        "definition": "A soft (refundable) earnest money deposit can be returned if the buyer terminates during the due diligence period, whereas a hard (non-refundable) deposit is at risk regardless of the reason for termination. Deposits typically go hard after diligence expires. The size and timing of the hard deposit signal a buyer's conviction and closing certainty.",
+        "whenToUse": "Negotiated in purchase and sale agreements to balance buyer flexibility against seller certainty.",
+        "tags": [
+          "capital-markets",
+          "transactions",
+          "legal"
+        ]
+      },
+      {
+        "name": "Due Diligence Period",
+        "definition": "A defined window after signing during which the buyer inspects the property, reviews leases, title, environmental, and financials, and can typically terminate for any reason with the deposit still refundable. It is the buyer's primary protection against undisclosed problems. At its expiration the deposit usually becomes non-refundable.",
+        "whenToUse": "Central to every acquisition; drives the diligence workstream and deposit structure.",
+        "tags": [
+          "capital-markets",
+          "transactions",
+          "due-diligence"
+        ]
+      },
+      {
+        "name": "1031 Exchange",
+        "definition": "A tax-deferral mechanism under Internal Revenue Code Section 1031 allowing an investor to defer capital gains by reinvesting sale proceeds into like-kind real property within strict timelines, generally 45 days to identify and 180 days to close. A qualified intermediary must hold the proceeds. Failing the timeline or receiving boot triggers taxable gain.",
+        "whenToUse": "Used by investors selling appreciated property who want to defer taxes by rolling into a replacement asset.",
+        "corporate": "Corporate owners use exchanges to reposition portfolios while deferring gains, subject to entity-level tax planning.",
+        "tags": [
+          "capital-markets",
+          "tax",
+          "transactions"
+        ]
+      },
+      {
+        "name": "Recapitalization",
+        "definition": "A restructuring of a property's or partnership's capital stack, such as bringing in new equity, refinancing debt, or buying out partners, without necessarily selling the asset. It lets owners return capital, extend a hold, or reset the ownership structure. Recaps are common when sponsors want to hold a strong asset past an original fund life.",
+        "whenToUse": "Used to provide partner liquidity, fund business plans, or extend holds outside a full sale.",
+        "tags": [
+          "capital-markets",
+          "structure",
+          "transactions"
+        ]
+      },
+      {
+        "name": "JV Equity",
+        "definition": "Equity capital provided through a joint venture, typically pairing an operating sponsor (GP) with a capital partner (LP) who supplies most of the equity. The venture agreement governs contributions, control, distributions, and the promote. JV equity is the standard structure for pooling sponsor expertise with institutional capital.",
+        "whenToUse": "Used to finance acquisitions and developments where a sponsor needs third-party equity.",
+        "institutional": "LP capital partners negotiate major-decision rights, reporting, and governance in addition to economics.",
+        "tags": [
+          "capital-markets",
+          "structure",
+          "equity"
+        ]
+      },
+      {
+        "name": "GP / LP",
+        "definition": "The general partner (GP) sponsors and operates the investment and typically contributes a smaller share of equity, while limited partners (LPs) provide the majority of capital with limited control and liability. The GP earns fees and a promote for performance, and LPs receive priority returns. The relationship is defined by the partnership or operating agreement.",
+        "whenToUse": "Fundamental to nearly all institutional real estate partnerships and fund structures.",
+        "excel": "Equity is split by GP and LP contribution percentages that feed the distribution waterfall.",
+        "tags": [
+          "capital-markets",
+          "structure",
+          "equity"
+        ]
+      },
+      {
+        "name": "Promote (Carried Interest)",
+        "definition": "The GP's disproportionate share of profits earned once LPs receive their agreed return hurdles, rewarding the sponsor for performance beyond its capital contribution. It typically increases at successive return tiers within a waterfall. The promote aligns sponsor incentives with investor outcomes.",
+        "whenToUse": "Central to negotiating and modeling sponsor economics in JV and fund structures.",
+        "excel": "Calculated within the waterfall as the GP's share of cash flow above each LP hurdle.",
+        "tags": [
+          "capital-markets",
+          "structure",
+          "equity",
+          "returns"
+        ]
+      },
+      {
+        "name": "Waterfall",
+        "definition": "The contractual sequence in which cash distributions flow to partners, typically returning capital and a preferred return first, then splitting remaining profits at increasing promote tiers tied to return hurdles. It encodes how upside is shared between LP and GP. Waterfalls can be structured on IRR hurdles, equity multiples, or both.",
+        "whenToUse": "Used to allocate distributions in JV and fund deals and to negotiate sponsor incentives.",
+        "excel": "Built as tiered logic that allocates each period's cash by hurdle, often the most complex part of an equity model.",
+        "tags": [
+          "capital-markets",
+          "structure",
+          "returns"
+        ]
+      },
+      {
+        "name": "Preferred Return",
+        "definition": "A minimum return, expressed as an annual rate on invested equity, that investors must receive before the sponsor participates in profits through the promote. It may be cumulative and compounding, and may or may not be a true hard hurdle. The pref protects investors by prioritizing their return of and on capital.",
+        "whenToUse": "Negotiated in every promoted equity structure to set the first return hurdle.",
+        "excel": "Accrues on unreturned capital each period and must be satisfied before promote tiers activate.",
+        "tags": [
+          "capital-markets",
+          "structure",
+          "returns"
+        ]
+      },
+      {
+        "name": "Mezzanine Debt",
+        "definition": "Subordinate financing that sits between senior debt and equity, typically secured by a pledge of equity interests rather than a mortgage lien. It fills the gap above senior loan proceeds at a higher cost and can foreclose on the ownership interest upon default. Mezz is governed alongside the senior loan by an intercreditor agreement.",
+        "whenToUse": "Used to increase leverage beyond senior loan limits when equity is scarce or expensive.",
+        "excel": "Modeled as a separate debt tranche with its own rate, term, and payment priority above equity.",
+        "tags": [
+          "debt",
+          "capital-stack",
+          "structure"
+        ]
+      },
+      {
+        "name": "Preferred Equity",
+        "definition": "An equity position with priority over common equity for distributions and often a fixed or preferred rate of return, sitting below debt but above common in the capital stack. It can be structured as hard (debt-like, with redemption rights) or soft (more equity-like). Remedies on default usually involve control shifts rather than foreclosure.",
+        "whenToUse": "Used to bridge the gap between senior debt and common equity, often as an alternative to mezzanine.",
+        "excel": "Modeled as a tranche with priority distributions and its own return accrual ahead of common equity.",
+        "tags": [
+          "capital-markets",
+          "capital-stack",
+          "structure",
+          "equity"
+        ]
+      },
+      {
+        "name": "Senior Loan",
+        "definition": "The most senior debt in the capital stack, secured by a first mortgage lien and repaid before all other financing and equity. Its priority position makes it the lowest-cost debt. Most acquisitions and developments are anchored by a senior loan sized to a target leverage and coverage.",
+        "whenToUse": "Present in nearly every financed deal as the foundational layer of leverage.",
+        "excel": "Modeled as the first debt tranche driving debt service, DSCR, and levered cash flow.",
+        "tags": [
+          "debt",
+          "capital-stack"
+        ]
+      },
+      {
+        "name": "Bridge Loan",
+        "definition": "Short-term, floating-rate financing used to acquire or reposition a property until it stabilizes and qualifies for permanent debt. Bridge loans carry higher rates and often include future funding for capital and leasing. They are inherently transitional, with an expected takeout by a sale or permanent refinance.",
+        "whenToUse": "Used for value-add and transitional assets that cannot yet support long-term financing.",
+        "excel": "Modeled as floating-rate debt over SOFR with interest-only payments and a defined exit.",
+        "institutional": "Debt funds and bridge lenders underwrite to a business plan and stabilized takeout rather than in-place cash flow.",
+        "tags": [
+          "debt",
+          "bridge",
+          "value-add"
+        ]
+      },
+      {
+        "name": "Permanent Loan",
+        "definition": "Long-term, typically fixed-rate mortgage financing placed on a stabilized property, often with terms of five to ten years or more and amortization. It replaces construction or bridge debt once the asset performs. Permanent loans emphasize stable cash flow, coverage, and leverage metrics.",
+        "whenToUse": "Placed once an asset is stabilized to lock in long-term, lower-cost financing.",
+        "excel": "Modeled with a fixed rate, amortization schedule, and potential balloon at maturity.",
+        "tags": [
+          "debt",
+          "permanent"
+        ]
+      },
+      {
+        "name": "Construction Loan",
+        "definition": "A loan that funds development costs on a draw basis as construction progresses, typically floating-rate, interest-only, and recourse in whole or part. Proceeds are advanced against completed work and verified budgets. It is repaid at completion by a permanent loan or sale.",
+        "whenToUse": "Used to finance ground-up development and major redevelopment.",
+        "excel": "Modeled with periodic draws, capitalized interest, and a takeout at stabilization.",
+        "tags": [
+          "debt",
+          "construction",
+          "development"
+        ]
+      },
+      {
+        "name": "Agency Debt",
+        "definition": "Multifamily loans originated under Fannie Mae and Freddie Mac programs, offering competitive rates, high leverage, and often non-recourse, long-term financing. Agency execution is a mainstay of apartment financing across market cycles. Programs include options for affordability, green improvements, and interest-only periods.",
+        "whenToUse": "Used for stabilized multifamily acquisitions and refinancings.",
+        "excel": "Modeled as fixed or floating long-term debt with amortization and often interest-only periods.",
+        "tags": [
+          "debt",
+          "multifamily",
+          "agency"
+        ]
+      },
+      {
+        "name": "CMBS",
+        "definition": "Commercial mortgage-backed securities are loans pooled and securitized into bonds sold to investors, typically fixed-rate, non-recourse, and priced off a spread to a benchmark. They offer high leverage but limited flexibility, with servicing handled by master and special servicers. Prepayment is usually restricted through yield maintenance or defeasance.",
+        "whenToUse": "Used for stabilized assets seeking maximum proceeds where borrower flexibility is less critical.",
+        "excel": "Modeled as fixed-rate, often interest-only debt with defeasance or yield-maintenance prepayment terms.",
+        "tags": [
+          "debt",
+          "cmbs",
+          "capital-markets"
+        ]
+      },
+      {
+        "name": "Life Company Loan",
+        "definition": "Permanent mortgage debt provided by life insurance companies, known for low fixed rates, conservative leverage, and long terms that match insurers' long-dated liabilities. Life company lenders favor high-quality, well-located, stabilized assets. They typically offer certainty of execution and relationship-based lending.",
+        "whenToUse": "Sought for trophy or core stabilized assets where low-leverage, low-cost, long-term debt is desired.",
+        "excel": "Modeled as low-leverage fixed-rate debt with long amortization.",
+        "tags": [
+          "debt",
+          "permanent",
+          "core"
+        ]
+      },
+      {
+        "name": "Recourse vs Non-Recourse",
+        "definition": "With recourse debt the borrower (or a guarantor) is personally liable beyond the collateral, whereas non-recourse debt limits the lender's remedy to the property itself, subject to carve-outs. Recourse shifts default risk onto the sponsor's balance sheet. The distinction heavily influences sponsor risk and required guaranties.",
+        "whenToUse": "Negotiated in every loan; central to how sponsors and guarantors assess downside exposure.",
+        "tags": [
+          "debt",
+          "legal",
+          "risk"
+        ]
+      },
+      {
+        "name": "Bad-Boy Carve-Outs",
+        "definition": "Exceptions to non-recourse treatment that make the borrower or guarantor personally liable if certain bad acts occur, such as fraud, misappropriation, waste, unauthorized transfers, or filing bankruptcy. They preserve non-recourse benefits while deterring misconduct. The specific list of triggers is heavily negotiated.",
+        "whenToUse": "Reviewed and negotiated in non-recourse loan documents and guaranties.",
+        "tags": [
+          "debt",
+          "legal",
+          "risk"
+        ]
+      },
+      {
+        "name": "Interest-Only (IO)",
+        "definition": "A loan period during which the borrower pays only interest with no principal amortization, boosting near-term cash flow and returns. IO can run for a portion of the term or the full term. It preserves cash but leaves a larger balance at maturity.",
+        "whenToUse": "Used to enhance cash-on-cash returns and cover value-add cash needs during a business plan.",
+        "excel": "Modeled by suppressing principal payments during the IO window, raising interim cash flow.",
+        "tags": [
+          "debt",
+          "structure",
+          "returns"
+        ]
+      },
+      {
+        "name": "Amortization",
+        "definition": "The gradual repayment of loan principal through scheduled payments over an amortization period, which may be longer than the loan term. A longer amortization lowers periodic payments and improves coverage. Principal paydown builds equity but reduces current cash flow relative to interest-only.",
+        "whenToUse": "Fundamental to sizing debt service, DSCR, and equity buildup over a hold.",
+        "excel": "Driven by an amortization schedule that splits each payment into interest and principal.",
+        "tags": [
+          "debt",
+          "structure"
+        ]
+      },
+      {
+        "name": "Balloon Payment",
+        "definition": "The lump-sum principal balance due at loan maturity when the amortization period exceeds the loan term. It creates refinancing or sale risk at maturity if capital markets are unfavorable. Underwriting the takeout of a balloon is a core part of assessing debt risk.",
+        "whenToUse": "Considered when a loan matures before it is fully amortized, driving refinance planning.",
+        "excel": "Appears as the outstanding principal repaid at the end of the loan term.",
+        "tags": [
+          "debt",
+          "structure",
+          "risk"
+        ]
+      },
+      {
+        "name": "Prepayment Penalty",
+        "definition": "A fee charged for repaying a loan before maturity, protecting the lender's expected yield. Common forms include step-down penalties, yield maintenance, and defeasance. The penalty structure affects a borrower's flexibility to sell or refinance early.",
+        "whenToUse": "Evaluated when assessing early sale or refinance economics and loan flexibility.",
+        "excel": "Modeled as a cost at prepayment, reducing net proceeds on an early exit.",
+        "tags": [
+          "debt",
+          "structure",
+          "cost"
+        ]
+      },
+      {
+        "name": "Yield Maintenance",
+        "definition": "A prepayment penalty designed to make the lender whole for lost interest, generally calculated as the present value of remaining payments discounted at a benchmark rate. It ensures the lender earns its expected yield regardless of early payoff. Penalties are largest when rates have fallen since origination.",
+        "whenToUse": "Encountered in CMBS and life company loans when contemplating early payoff.",
+        "excel": "Modeled as a present-value-based penalty added to the payoff amount.",
+        "tags": [
+          "debt",
+          "structure",
+          "cost"
+        ]
+      },
+      {
+        "name": "Defeasance",
+        "definition": "A prepayment mechanism, common in CMBS, in which the borrower substitutes a portfolio of government securities that replicates the loan's remaining cash flows in place of the property collateral. This releases the lien without technically prepaying the securitized loan. Defeasance can be costly and complex, and its cost rises as rates fall.",
+        "whenToUse": "Encountered when selling or refinancing a CMBS-financed asset before maturity.",
+        "excel": "Modeled as a defeasance cost reducing net sale or refinance proceeds.",
+        "tags": [
+          "debt",
+          "cmbs",
+          "structure",
+          "cost"
+        ]
+      },
+      {
+        "name": "Rate Lock",
+        "definition": "An agreement fixing the interest rate on a loan for a period before closing, protecting the borrower from rate movements during processing. Locks may require a deposit and can be early or at commitment. They provide pricing certainty in volatile markets.",
+        "whenToUse": "Used near loan closing to hedge against rate movement between application and funding.",
+        "tags": [
+          "debt",
+          "structure",
+          "rates"
+        ]
+      },
+      {
+        "name": "Spread Over SOFR",
+        "definition": "The margin a floating-rate lender adds to the Secured Overnight Financing Rate benchmark to set the all-in interest rate. The spread reflects credit risk, leverage, and asset quality, while the SOFR component moves with the market. All-in rate equals the index plus the spread.",
+        "whenToUse": "Central to pricing bridge, construction, and other floating-rate loans.",
+        "excel": "All-in rate equals a projected SOFR curve plus the fixed spread, driving floating debt service.",
+        "tags": [
+          "debt",
+          "rates",
+          "floating"
+        ]
+      },
+      {
+        "name": "Cash Sweep",
+        "definition": "A loan covenant that diverts excess property cash flow to the lender, for reserves or principal paydown, when performance falls below a defined threshold such as a minimum DSCR or debt yield. It protects the lender by trapping cash during underperformance. Sweeps can significantly reduce distributions to equity.",
+        "whenToUse": "Reviewed in loan documents to understand triggers that could trap cash from investors.",
+        "excel": "Modeled as conditional logic redirecting cash flow to the lender when a covenant trips.",
+        "tags": [
+          "debt",
+          "covenants",
+          "structure"
+        ]
+      },
+      {
+        "name": "DSCR Covenant",
+        "definition": "A loan covenant requiring net operating income to exceed debt service by a minimum ratio, testing the property's ability to cover its debt. Breaching it can trigger cash sweeps, reserves, or default. Debt service coverage ratio is a primary lender metric for sizing and monitoring loans.",
+        "whenToUse": "Used to size loans and to monitor ongoing loan compliance.",
+        "excel": "DSCR equals NOI divided by annual debt service, tested against the covenant threshold.",
+        "tags": [
+          "debt",
+          "covenants",
+          "metrics"
+        ]
+      },
+      {
+        "name": "NOI (Net Operating Income)",
+        "definition": "A property's income from operations after operating expenses but before debt service, capital expenditures, income taxes, and depreciation. It represents the unlevered, recurring cash generation of the asset and is the basis for cap-rate valuation. Consistent treatment of items like reserves and management fees is essential for comparability.",
+        "whenToUse": "The foundational income measure for valuation, cap rates, and loan sizing.",
+        "excel": "Effective gross income minus operating expenses, sitting above debt service and capital items.",
+        "tags": [
+          "returns",
+          "valuation",
+          "fundamentals"
+        ]
+      },
+      {
+        "name": "Cap Rate",
+        "definition": "The ratio of net operating income to property value, expressing the unlevered yield and inversely reflecting price. Lower cap rates indicate higher valuations and are associated with lower-risk assets and markets. It is the single most cited pricing metric in commercial real estate.",
+        "whenToUse": "Used to value assets, quote pricing, and compare risk across markets and property types.",
+        "excel": "NOI divided by value, or applied to NOI to derive value.",
+        "tags": [
+          "returns",
+          "valuation",
+          "fundamentals"
+        ]
+      },
+      {
+        "name": "Cash-on-Cash Return",
+        "definition": "The ratio of annual before-tax cash flow after debt service to the equity invested, measuring the current yield on cash deployed. It captures periodic income but ignores appreciation and the time value of money. It is a quick gauge of a levered investment's cash yield.",
+        "whenToUse": "Used to evaluate current income yield to equity, especially for income-focused investors.",
+        "excel": "Annual pre-tax cash flow after debt service divided by total equity invested.",
+        "tags": [
+          "returns",
+          "metrics"
+        ]
+      },
+      {
+        "name": "IRR (Internal Rate of Return)",
+        "definition": "The discount rate at which the net present value of all investment cash flows equals zero, expressing the annualized time-weighted return over the hold. It accounts for the timing and magnitude of every cash flow including sale proceeds. IRR is the standard headline return metric but is sensitive to timing and should be paired with an equity multiple.",
+        "whenToUse": "Central to underwriting and comparing investments and to structuring promote hurdles.",
+        "excel": "Computed from the periodic equity cash flow stream including the exit, often via the IRR or XIRR function.",
+        "tags": [
+          "returns",
+          "metrics",
+          "fundamentals"
+        ]
+      },
+      {
+        "name": "Equity Multiple",
+        "definition": "The ratio of total cash distributions to total equity invested, showing how many times an investor's capital is returned over the hold, independent of timing. A multiple above one indicates a profit. It complements IRR by conveying absolute return magnitude.",
+        "whenToUse": "Used alongside IRR to evaluate total return and to set multiple-based promote hurdles.",
+        "excel": "Sum of distributions divided by total equity contributed.",
+        "tags": [
+          "returns",
+          "metrics"
+        ]
+      },
+      {
+        "name": "Yield on Cost (Development Spread)",
+        "definition": "Stabilized net operating income divided by total project cost, measuring the unlevered yield a developer creates by building rather than buying. The spread between yield on cost and the market cap rate for the finished asset represents the development profit margin. A thin spread signals inadequate compensation for construction and lease-up risk.",
+        "whenToUse": "Used to justify ground-up development versus acquisition and to test whether the risk premium is sufficient.",
+        "excel": "Stabilized NOI divided by total development cost, compared to the market exit cap rate.",
+        "tags": [
+          "development",
+          "returns",
+          "valuation"
+        ]
+      },
+      {
+        "name": "Levered vs Unlevered Returns",
+        "definition": "Unlevered returns measure performance based on the asset's cash flows without debt, while levered returns reflect the amplified outcomes to equity after financing. Leverage magnifies both upside and downside relative to the unlevered profile. Comparing the two isolates the contribution of financing from asset performance.",
+        "whenToUse": "Used to distinguish operational performance from the impact of financing decisions.",
+        "excel": "Unlevered IRR is computed on property cash flows; levered IRR on equity cash flows after debt service.",
+        "tags": [
+          "returns",
+          "metrics",
+          "debt"
+        ]
+      },
+      {
+        "name": "Discount Rate",
+        "definition": "The rate used to convert future cash flows to present value in a discounted cash flow analysis, reflecting the required return for the asset's risk. A higher discount rate lowers present value. It embeds assumptions about risk-free rates, risk premia, and opportunity cost.",
+        "whenToUse": "Used in DCF valuation and to sanity-check pricing against required returns.",
+        "excel": "Applied to project cash flows to compute net present value.",
+        "tags": [
+          "returns",
+          "valuation",
+          "fundamentals"
+        ]
+      },
+      {
+        "name": "Hold Period",
+        "definition": "The length of time an investor expects to own an asset, from acquisition through disposition, commonly modeled over several years. It frames the business plan, financing structure, and exit timing. Return metrics like IRR and equity multiple are all measured over the hold period.",
+        "whenToUse": "Set at underwriting to define the investment horizon and exit assumptions.",
+        "excel": "Determines the number of periods in the cash flow model and when the residual sale occurs.",
+        "tags": [
+          "returns",
+          "strategy"
+        ]
+      },
+      {
+        "name": "Core / Core-Plus / Value-Add / Opportunistic",
+        "definition": "A risk-return spectrum describing investment strategies: core targets stabilized, well-leased assets with modest leverage and returns; core-plus adds light improvement or lease risk; value-add involves meaningful repositioning; and opportunistic includes development, distress, and heavy execution risk for the highest targeted returns. Each style implies different leverage, return targets, and capital sources. The labels guide how investors allocate and benchmark.",
+        "whenToUse": "Used to classify strategies, match capital to risk appetite, and set return expectations.",
+        "institutional": "Allocators build portfolios and benchmark managers along this spectrum, mapping each style to leverage and return bands.",
+        "tags": [
+          "strategy",
+          "returns",
+          "risk"
+        ]
+      },
+      {
+        "name": "Basis",
+        "definition": "An investor's total cost in an asset, including purchase price plus capital invested, often expressed per square foot or per unit. A low basis provides a competitive and defensive advantage, especially relative to replacement cost. Practitioners speak of buying at an attractive basis as a margin of safety.",
+        "whenToUse": "Referenced when assessing downside protection and comparing cost against replacement or market values.",
+        "tags": [
+          "valuation",
+          "strategy",
+          "fundamentals"
+        ]
+      },
+      {
+        "name": "Mark-to-Market Rents",
+        "definition": "The difference between in-place contractual rents and current market rents, representing embedded upside (loss-to-lease) or downside as leases roll to market. Positive mark-to-market is a core value-add thesis when in-place rents lag the market. Realizing it depends on lease rollover timing and market conditions.",
+        "whenToUse": "Central to underwriting rent growth and value-add upside as leases expire.",
+        "excel": "Modeled by rolling expiring rents to market rent assumptions at lease expiration.",
+        "tags": [
+          "leasing",
+          "valuation",
+          "value-add"
+        ]
+      },
+      {
+        "name": "Entitlements",
+        "definition": "The governmental approvals required to develop land for a specific use and intensity, including zoning, site plan, subdivision, and environmental permits. Securing entitlements reduces risk and typically adds significant value to raw or underutilized land. The process can be lengthy, discretionary, and politically sensitive.",
+        "whenToUse": "Central to land acquisition and development feasibility and timing.",
+        "tags": [
+          "development",
+          "legal",
+          "land"
+        ]
+      },
+      {
+        "name": "Zoning",
+        "definition": "Local land-use regulation that dictates permitted uses, density, height, setbacks, and parking for a parcel. It defines what can legally be built by right and what requires discretionary approval. Zoning is the primary constraint shaping a site's development potential.",
+        "whenToUse": "Reviewed in every land or redevelopment analysis to determine allowable use and density.",
+        "tags": [
+          "development",
+          "legal",
+          "land"
+        ]
+      },
+      {
+        "name": "FAR (Floor Area Ratio)",
+        "definition": "The ratio of a building's total floor area to the area of the land parcel, a key zoning measure of allowable development density. A higher FAR permits more buildable area on a given site. It directly determines a site's development capacity and residual land value.",
+        "whenToUse": "Used to size buildable area and to value land based on development potential.",
+        "excel": "Buildable SF equals land area times FAR, feeding development program and cost assumptions.",
+        "tags": [
+          "development",
+          "zoning",
+          "land",
+          "metrics"
+        ]
+      },
+      {
+        "name": "By-Right",
+        "definition": "Development that complies with existing zoning and requires no discretionary approvals or variances, allowing a project to proceed with ministerial permits. By-right entitlement carries lower approval risk and shorter timelines. It is generally more valuable and financeable than a project dependent on discretionary approvals.",
+        "whenToUse": "Assessed to gauge entitlement risk and speed to construction.",
+        "tags": [
+          "development",
+          "zoning",
+          "legal"
+        ]
+      },
+      {
+        "name": "Variance",
+        "definition": "A discretionary approval permitting a specific deviation from zoning requirements, such as setback, height, or parking, typically granted upon a showing of hardship. Variances introduce approval risk and uncertainty into a development timeline. They are distinct from rezonings, which change the underlying zoning itself.",
+        "whenToUse": "Sought when a project cannot proceed by right and needs relief from a specific zoning standard.",
+        "tags": [
+          "development",
+          "zoning",
+          "legal"
+        ]
+      },
+      {
+        "name": "Hard Costs",
+        "definition": "The direct costs of physical construction, including labor, materials, site work, and the building itself. They typically constitute the largest share of a development budget and are estimated from construction documents and contractor bids. Hard cost overruns are a primary source of development risk.",
+        "whenToUse": "Central to development budgeting, cost estimation, and construction loan draws.",
+        "excel": "A major line in the development budget, often shown per SF or per unit.",
+        "tags": [
+          "development",
+          "construction",
+          "budget"
+        ]
+      },
+      {
+        "name": "Soft Costs",
+        "definition": "Indirect development costs not tied to physical construction, such as architecture and engineering, legal, financing fees, permits, marketing, and developer overhead. They can be a substantial portion of total project cost. Careful budgeting of soft costs is essential to accurate feasibility analysis.",
+        "whenToUse": "Included in every development budget to capture non-construction expenditures.",
+        "excel": "Grouped as a budget category alongside hard costs and land in total project cost.",
+        "tags": [
+          "development",
+          "budget"
+        ]
+      },
+      {
+        "name": "Contingency",
+        "definition": "A reserve within a development budget set aside to absorb cost overruns, unforeseen conditions, and scope changes. It cushions against the inherent uncertainty of construction estimates. Lenders and investors expect a reasonable contingency, which shrinks as design and pricing are finalized.",
+        "whenToUse": "Built into development budgets and underwriting to buffer cost risk.",
+        "excel": "A budget line, often a percentage of hard costs, that can be drawn as needed.",
+        "tags": [
+          "development",
+          "budget",
+          "risk"
+        ]
+      },
+      {
+        "name": "Pro Forma",
+        "definition": "A forward-looking financial projection of a property's income, expenses, cash flow, and returns under a set of assumptions. It is the central analytical document for underwriting acquisitions and developments. Pro forma quality depends entirely on the credibility of its underlying assumptions.",
+        "whenToUse": "Built for every acquisition, development, and financing decision to project performance.",
+        "excel": "The core model integrating revenue, expenses, financing, and returns.",
+        "tags": [
+          "valuation",
+          "underwriting",
+          "fundamentals"
+        ]
+      },
+      {
+        "name": "Lease-Up",
+        "definition": "The period during which a newly built, renovated, or repositioned property leases vacant space to reach stabilized occupancy. It carries income and timing risk as the asset absorbs into the market. Lease-up assumptions, including absorption pace and concessions, heavily influence projected returns.",
+        "whenToUse": "Underwritten in development and value-add deals to model the path to stabilization.",
+        "excel": "Modeled as an absorption schedule filling vacancy over time toward stabilized occupancy.",
+        "tags": [
+          "development",
+          "leasing",
+          "value-add"
+        ]
+      },
+      {
+        "name": "Certificate of Occupancy (CO)",
+        "definition": "A municipal document certifying that a building complies with applicable codes and is legally fit for occupancy. It is typically required before tenants can move in and before permanent financing funds. A temporary CO may allow partial occupancy pending final items.",
+        "whenToUse": "A key construction milestone gating occupancy, rent commencement, and loan conversion.",
+        "tags": [
+          "development",
+          "legal",
+          "construction"
+        ]
+      },
+      {
+        "name": "Core-and-Shell",
+        "definition": "A building delivered with completed structure, exterior, and base systems but unfinished interiors, leaving tenant spaces to be built out later. It allows tenants to customize interiors via their own work and TI allowances. The convention shapes how delivery, work letters, and TI are structured.",
+        "whenToUse": "Referenced in development delivery and office leasing to define the landlord's base scope.",
+        "tags": [
+          "development",
+          "construction",
+          "leasing"
+        ]
+      },
+      {
+        "name": "Ground-Up Development",
+        "definition": "The construction of a new building on vacant or cleared land, as opposed to renovating or repositioning an existing structure. It carries the fullest spectrum of entitlement, construction, and lease-up risk, and the highest return potential. Ground-up projects typically use construction loans and opportunistic equity.",
+        "whenToUse": "Pursued when new supply can be created at an attractive yield on cost relative to market pricing.",
+        "tags": [
+          "development",
+          "construction",
+          "strategy"
+        ]
+      },
+      {
+        "name": "Adaptive Reuse",
+        "definition": "The conversion of an existing building from its original use to a new one, such as office to residential or industrial to retail. It can unlock value, preserve character, and shorten timelines relative to ground-up, but introduces structural, code, and cost uncertainties. Feasibility hinges on the building's bones, layout, and applicable regulations.",
+        "whenToUse": "Considered when obsolete buildings can be repurposed profitably for higher-demand uses.",
+        "tags": [
+          "development",
+          "strategy",
+          "construction"
+        ]
+      },
+      {
+        "name": "Phasing",
+        "definition": "Dividing a large development into sequential stages so that construction, delivery, and lease-up occur over time rather than all at once. Phasing manages capital exposure, absorbs market demand gradually, and lets early phases inform later ones. It affects financing, cash flow timing, and overall project risk.",
+        "whenToUse": "Applied to large or master-planned projects to stage capital and match delivery to demand.",
+        "excel": "Modeled as staggered cost and revenue timelines across defined phases.",
+        "tags": [
+          "development",
+          "strategy",
+          "construction"
+        ]
+      },
+      {
+        "name": "Fee Simple",
+        "definition": "The most complete form of real property ownership, granting the holder full rights to the land and improvements in perpetuity, subject only to governmental powers and any encumbrances. It contrasts with leasehold, where rights are held for a limited term. Fee simple is the baseline against which lesser estates are measured.",
+        "whenToUse": "Referenced to distinguish outright ownership from leasehold and other partial interests.",
+        "tags": [
+          "ownership",
+          "legal",
+          "fundamentals"
+        ]
+      },
+      {
+        "name": "Leasehold",
+        "definition": "An interest granting the right to use and occupy real property for a defined term under a lease, without owning the underlying land in fee. Its value depends on the remaining term, rent, and reversion terms relative to market. Leasehold interests can be bought, sold, financed, and improved, but are subordinate to the fee owner.",
+        "whenToUse": "Relevant when valuing or financing interests in ground-leased or long-term leased property.",
+        "tags": [
+          "ownership",
+          "legal"
+        ]
+      },
+      {
+        "name": "Ground Lease",
+        "definition": "A long-term lease of land, often decades in length, under which a tenant may develop and own improvements while paying rent to the fee owner, with improvements typically reverting to the landowner at expiration. It separates land ownership from building ownership and can offer landowners stable income and tenants lower upfront capital. Financeability depends on term length, subordination, and lender protections.",
+        "whenToUse": "Used to control land without buying fee, or by landowners seeking long-term income while retaining the land.",
+        "excel": "Ground rent appears as an operating expense to the leasehold and as income to the fee owner.",
+        "tags": [
+          "ownership",
+          "legal",
+          "land"
+        ]
+      },
+      {
+        "name": "Sale-Leaseback",
+        "definition": "A transaction in which an owner-occupant sells its property to an investor and simultaneously leases it back under a long-term, typically net lease. It lets the seller unlock capital tied up in real estate while retaining operational use. Buyers obtain a stable, credit-backed income stream, making it common in net-lease investing.",
+        "whenToUse": "Used by corporate occupiers to monetize owned real estate and by investors seeking credit-tenant income.",
+        "corporate": "Corporate real estate teams use sale-leasebacks to free capital for operations while keeping control of mission-critical facilities.",
+        "tags": [
+          "ownership",
+          "transactions",
+          "net-lease",
+          "corporate"
+        ]
+      },
+      {
+        "name": "TIC (Tenancy in Common)",
+        "definition": "A form of co-ownership in which multiple parties each hold an undivided fractional interest in the same property, with rights to income, appreciation, and, importantly for tax purposes, a direct real property interest. TIC structures are often used to allow multiple investors, including 1031 exchangers, to co-own a larger asset. Each co-owner can typically transfer or encumber its interest, subject to agreement terms.",
+        "whenToUse": "Used to pool investors into a single asset and to facilitate 1031 exchanges into larger properties.",
+        "tags": [
+          "ownership",
+          "structure",
+          "tax"
+        ]
+      },
+      {
+        "name": "DST (Delaware Statutory Trust)",
+        "definition": "A trust structure that holds title to real estate and issues beneficial interests to investors, treated as direct property ownership for 1031 exchange purposes. It allows fractional, passive investment with a single sponsor managing the asset. DSTs have strict operating limitations, sometimes called the seven deadly sins, that constrain the trustee's actions.",
+        "whenToUse": "Used by investors seeking passive, exchange-eligible fractional ownership in institutional-quality assets.",
+        "tags": [
+          "ownership",
+          "structure",
+          "tax",
+          "1031"
+        ]
+      },
+      {
+        "name": "SPE (Special Purpose Entity)",
+        "definition": "A legal entity formed to own a single property and isolate it from other assets and liabilities, commonly required by lenders to achieve bankruptcy remoteness. It limits the risk that unrelated problems impair the collateral. SPE covenants restrict the entity's activities to owning and operating the specific asset.",
+        "whenToUse": "Used in nearly every financed institutional deal to hold title and satisfy lender requirements.",
+        "tags": [
+          "ownership",
+          "structure",
+          "legal",
+          "debt"
+        ]
+      },
+      {
+        "name": "REIT (Real Estate Investment Trust)",
+        "definition": "A company that owns or finances income-producing real estate and, by distributing most of its taxable income to shareholders, avoids entity-level income tax. REITs must meet asset, income, and distribution tests and can be public or private. They provide liquid, diversified exposure to real estate for investors.",
+        "whenToUse": "Referenced when evaluating public real estate exposure, capital sources, or comparable pricing.",
+        "institutional": "Public REITs are valued on metrics like FFO and NAV and are benchmarked against private-market cap rates.",
+        "tags": [
+          "ownership",
+          "structure",
+          "public-markets"
+        ]
+      },
+      {
+        "name": "UPREIT",
+        "definition": "An umbrella partnership REIT structure in which the REIT holds its assets through an operating partnership, enabling property owners to contribute assets in exchange for operating partnership units on a tax-deferred basis. It allows sellers to defer gain while gaining liquidity and diversification. Unitholders can typically later convert units into REIT shares or cash.",
+        "whenToUse": "Used to acquire property from tax-sensitive owners by offering tax-deferred OP units.",
+        "tags": [
+          "ownership",
+          "structure",
+          "tax",
+          "reit"
+        ]
+      },
+      {
+        "name": "721 Exchange",
+        "definition": "A tax-deferred contribution of real property to an operating partnership in exchange for partnership units under Internal Revenue Code Section 721, commonly used with UPREIT structures. It lets an owner defer capital gains while converting a single property into a diversified, more liquid interest. Unlike a 1031 exchange, it moves the owner from direct property into a partnership interest.",
+        "whenToUse": "Used by owners seeking to defer gains and diversify by contributing property into a REIT's operating partnership.",
+        "tags": [
+          "ownership",
+          "tax",
+          "structure",
+          "reit"
+        ]
+      },
+      {
+        "name": "Air Rights",
+        "definition": "The right to use, develop, or control the space above a parcel of land, which can be sold, leased, or transferred separately from the ground. In dense urban markets, transferable development rights let unused density move between parcels. Air rights can be a significant source of value where zoning allows vertical development.",
+        "whenToUse": "Relevant in dense urban development where density can be transferred or built above existing structures.",
+        "tags": [
+          "ownership",
+          "development",
+          "land",
+          "legal"
+        ]
+      },
+      {
+        "name": "Easement",
+        "definition": "A right allowing one party to use another's land for a specific purpose, such as access, utilities, or parking, without owning it. Easements run with the land and can benefit an adjacent parcel or a specific holder. They are identified in title work and can constrain or enable development.",
+        "whenToUse": "Reviewed in title and survey due diligence to understand access, utility, and use rights affecting a site.",
+        "tags": [
+          "ownership",
+          "legal",
+          "land",
+          "due-diligence"
+        ]
+      },
+      {
+        "name": "Title Insurance",
+        "definition": "An insurance policy protecting an owner or lender against losses from defects in title, such as liens, encumbrances, or ownership disputes existing at closing. Unlike other insurance, it covers past events rather than future risks. It is a standard requirement in acquisitions and financings.",
+        "whenToUse": "Obtained at closing in essentially every acquisition and loan to insure clear title.",
+        "tags": [
+          "ownership",
+          "legal",
+          "due-diligence",
+          "transactions"
+        ]
+      }
+    ],
+    "formulas": [
+      {
+        "name": "Capitalization Rate (Cap Rate)",
+        "formula": "Cap Rate = NOI / Property Value",
+        "variables": "NOI = net operating income (annual, forward 12 months or trailing); Property Value = purchase price or current market value",
+        "definition": "The unleveraged annual return a property produces at a given price, and the market's primary shorthand for pricing income real estate. Lower cap rates imply higher prices and/or lower perceived risk.",
+        "excel": "=NOI_cell / Value_cell, formatted as a percentage. Layout: B1 NOI (e.g., 500000), B2 Value (e.g., 8000000), B3 =B1/B2 -> 6.25%. Pitfall: mixing an as-is NOI with a stabilized value (or including capital reserves/debt service inside NOI) distorts the result; keep NOI above the line and financing out of it.",
+        "whenToUse": "Quick valuation, comparing assets, and translating between price and income during underwriting or offers.",
+        "institutional": "Applied with disciplined, reserve-adjusted NOI and benchmarked to going-in vs. exit (terminal) cap rate spreads; small basis-point moves drive large valuation swings on big assets.",
+        "boutique": "Often quoted off broker or trailing NOI; verify the numerator before trusting a headline cap rate on a marketing package.",
+        "corporate": "Used by owner-occupiers and REITs to gauge implied value of held real estate and sale-leaseback pricing.",
+        "tags": [
+          "valuation",
+          "returns",
+          "cap-rate",
+          "core"
+        ]
+      },
+      {
+        "name": "Value from Cap Rate (Direct Capitalization)",
+        "formula": "Value = NOI / Cap Rate",
+        "variables": "NOI = annual net operating income; Cap Rate = market capitalization rate (decimal)",
+        "definition": "Estimates property value by capitalizing a single stabilized year of income at a market cap rate. The inverse of the cap rate calculation.",
+        "excel": "=NOI_cell / CapRate_cell. Layout: B1 NOI 500000, B2 CapRate 0.0625, B3 =B1/B2 -> 8,000,000. Pitfall: applying a market cap rate to a non-stabilized (lease-up or over/under-rented) NOI; normalize income first.",
+        "whenToUse": "Establishing a value indication, exit price, or the reversion in a DCF when a stabilized NOI is available.",
+        "institutional": "Cross-checked against discounted cash flow and recent comparable sales; terminal value typically uses an exit cap rate set above the going-in rate.",
+        "boutique": "A fast desktop valuation for smaller deals where a full DCF is not warranted.",
+        "corporate": "Supports impairment testing and portfolio mark-to-market for real-estate-heavy balance sheets.",
+        "tags": [
+          "valuation",
+          "cap-rate",
+          "direct-capitalization"
+        ]
+      },
+      {
+        "name": "Cash-on-Cash Return",
+        "formula": "Cash-on-Cash = Annual Pre-Tax Cash Flow / Equity Invested",
+        "variables": "Annual Pre-Tax Cash Flow = NOI - annual debt service (before tax); Equity Invested = total cash equity (down payment + closing costs + capital reserves funded at close)",
+        "definition": "The current-year cash yield on the actual equity invested, after financing but before taxes. A leverage-sensitive snapshot of near-term cash return.",
+        "excel": "=CashFlow_cell / Equity_cell. Layout: B1 NOI 500000, B2 Debt Service 320000, B3 =B1-B2 (180000), B4 Equity 2500000, B5 =B3/B4 -> 7.2%. Pitfall: forgetting to include closing costs and funded reserves in the equity denominator inflates the return.",
+        "whenToUse": "Evaluating year-one (or any single year) cash income to an equity investor on a leveraged deal.",
+        "institutional": "Reported as an annual series alongside IRR and equity multiple; a single-year figure is never the sole decision metric.",
+        "boutique": "A headline metric for private buyers and syndicators focused on current distributions.",
+        "corporate": "Less emphasized; corporates focus on total return and strategic occupancy rather than cash yield.",
+        "tags": [
+          "returns",
+          "cash-flow",
+          "leverage",
+          "equity"
+        ]
+      },
+      {
+        "name": "Equity Multiple",
+        "formula": "Equity Multiple = Total Distributions / Total Equity Invested",
+        "variables": "Total Distributions = sum of all cash distributions to equity over the hold, including sale/refinance proceeds; Total Equity Invested = sum of all equity contributions",
+        "definition": "Total dollars returned per dollar invested over the full hold, ignoring the timing of cash flows. A 2.0x multiple means an investor received twice their money back in total.",
+        "excel": "=SUM(distributions_range) / SUM(contributions_range). Layout: total distributions in B10, total equity in B11, B12 =B10/B11 -> 2.0x. Pitfall: equity multiple ignores time; a 2.0x over 3 years and over 10 years are very different returns, so always pair it with IRR.",
+        "whenToUse": "Communicating absolute return magnitude to investors alongside a time-weighted return.",
+        "institutional": "Reported net of fees and promote, alongside gross/net IRR; LPs scrutinize both together to separate magnitude from speed.",
+        "boutique": "A simple, intuitive pitch metric (e.g., 'double your money') for private placements.",
+        "corporate": "Rarely a primary metric for operating corporates.",
+        "tags": [
+          "returns",
+          "equity",
+          "multiple",
+          "hold-period"
+        ]
+      },
+      {
+        "name": "Internal Rate of Return (IRR)",
+        "formula": "0 = Sum over t of [ CF_t / (1 + IRR)^t ]  (IRR is the discount rate making NPV = 0)",
+        "variables": "CF_t = net cash flow in period t (initial equity is a negative CF at t=0; distributions and sale proceeds are positive); t = period index",
+        "definition": "The annualized, time-weighted rate of return that sets the net present value of all cash flows to zero. It rewards both the size and the timing of cash flows, making it the standard return benchmark for real estate investments.",
+        "excel": "For evenly spaced periods use =IRR(values_range, [guess]); for irregular dates use =XIRR(values_range, dates_range, [guess]). The values range must include the negative equity outlay at t0. Pitfall: =IRR assumes equal period spacing and can return errors or wrong roots with irregular timing or sign changes; prefer =XIRR with actual dates, and provide a guess (e.g., 0.1) if it fails to converge.",
+        "whenToUse": "Comparing investments with different cash-flow timing and hold periods, and testing sensitivity to exit timing.",
+        "institutional": "Reported as both gross and net (after fees/promote) IRR; often decomposed into income vs. appreciation and stress-tested against exit cap and rent assumptions. MOIC/equity multiple is always shown alongside to flag timing distortions.",
+        "boutique": "Central to sponsor promote/waterfall hurdles; smaller shops may lean on it heavily despite its sensitivity to a single exit assumption.",
+        "corporate": "Used in capital budgeting for build-vs-lease and development go/no-go decisions.",
+        "tags": [
+          "returns",
+          "irr",
+          "time-value",
+          "excel"
+        ]
+      },
+      {
+        "name": "Yield on Cost (Development Yield)",
+        "formula": "Yield on Cost = Stabilized NOI / Total Project Cost",
+        "variables": "Stabilized NOI = projected net operating income at stabilized occupancy; Total Project Cost = land + hard costs + soft costs + financing costs + reserves (all-in basis)",
+        "definition": "The unleveraged return a development or heavy value-add project is expected to generate on total cost once stabilized. It is the development analog to a cap rate on cost.",
+        "excel": "=StabilizedNOI_cell / TotalCost_cell. Layout: B1 Stabilized NOI 700000, B2 Total Cost 10000000, B3 =B1/B2 -> 7.0%. Pitfall: understating total cost by excluding financing carry, contingency, or leasing costs overstates the yield; use a fully loaded all-in cost.",
+        "whenToUse": "Underwriting ground-up development or major repositioning to judge whether the return justifies the construction and lease-up risk.",
+        "institutional": "Compared to the market exit cap rate to size the development spread; a minimum spread threshold governs go/no-go.",
+        "boutique": "Used to confirm a project pencils versus simply buying stabilized product.",
+        "corporate": "Owner-occupiers compare yield on cost of building to the cost of leasing comparable space.",
+        "tags": [
+          "development",
+          "yield",
+          "cost",
+          "returns"
+        ]
+      },
+      {
+        "name": "Development Spread (Yield Spread over Cap Rate)",
+        "formula": "Development Spread = Yield on Cost - Market (Exit) Cap Rate",
+        "variables": "Yield on Cost = stabilized NOI / total project cost; Market Cap Rate = prevailing cap rate for the stabilized asset (exit cap)",
+        "definition": "The premium a developer earns for taking construction and lease-up risk instead of buying a comparable stabilized asset. It is the profit margin, in basis points, embedded in building rather than buying.",
+        "excel": "=YieldOnCost_cell - CapRate_cell, shown in basis points. Layout: B1 Yield on Cost 0.070, B2 Exit Cap 0.055, B3 =(B1-B2)*10000 -> 150 bps. Pitfall: comparing yield on cost to a today's cap rate while ignoring cap-rate expansion risk over the build period; stress the exit cap.",
+        "whenToUse": "Deciding whether ground-up development returns adequately compensate for the incremental risk over acquisition.",
+        "institutional": "Committees often require a minimum spread (commonly discussed in the 100-200 bps range, market dependent) before approving development.",
+        "boutique": "A gut-check that the deal justifies construction risk; thin spreads kill deals quickly.",
+        "corporate": "Informs build-to-suit vs. lease decisions.",
+        "tags": [
+          "development",
+          "spread",
+          "yield",
+          "cap-rate"
+        ]
+      },
+      {
+        "name": "Gross Rent Multiplier (GRM)",
+        "formula": "GRM = Price / Gross Rental Income",
+        "variables": "Price = purchase price or value; Gross Rental Income = annual gross scheduled rental income (potential gross income, before expenses and vacancy; sometimes gross scheduled rent)",
+        "definition": "A quick screening ratio of price to gross income that ignores expenses and financing. Lower GRMs suggest cheaper income; useful for a fast first-pass comparison of similar properties.",
+        "excel": "=Price_cell / GrossIncome_cell. Layout: B1 Price 2000000, B2 Gross Income 250000, B3 =B1/B2 -> 8.0x. Pitfall: GRM ignores operating expenses and vacancy, so two assets with the same GRM can have very different NOI; never substitute it for a cap rate.",
+        "whenToUse": "Rapid triage of small residential/multifamily deals where detailed expense data is not yet available.",
+        "institutional": "Rarely used for underwriting; expense-loaded metrics like cap rate and NOI govern.",
+        "boutique": "Common shorthand in small multifamily and 1-4 unit markets.",
+        "corporate": "Not typically used.",
+        "tags": [
+          "valuation",
+          "screening",
+          "grm",
+          "multifamily"
+        ]
+      },
+      {
+        "name": "Return on Equity (ROE)",
+        "formula": "ROE = Annual Pre-Tax Cash Flow / Current Equity",
+        "variables": "Annual Pre-Tax Cash Flow = NOI - annual debt service; Current Equity = current market value - outstanding loan balance (accumulated equity), not original basis",
+        "definition": "The cash return on the equity currently trapped in the property, using today's equity rather than the original investment. As a property appreciates and amortizes, ROE typically falls, signaling potential to refinance or sell.",
+        "excel": "=CashFlow_cell / CurrentEquity_cell. Layout: B1 Cash Flow 180000, B2 Current Value 9000000, B3 Loan Balance 4500000, B4 =B2-B3 (4500000), B5 =B1/B4 -> 4.0%. Pitfall: confusing ROE (current equity) with cash-on-cash (original equity); using original basis defeats the purpose.",
+        "whenToUse": "Deciding whether to hold, refinance, or sell an appreciated asset with lazy equity.",
+        "institutional": "Part of a formal hold/sell analysis comparing marginal ROE to the return achievable on redeployed capital.",
+        "boutique": "Signals to private owners when to cash-out refinance and recycle equity.",
+        "corporate": "Informs whether owned real estate is an efficient use of corporate capital.",
+        "tags": [
+          "returns",
+          "equity",
+          "hold-sell",
+          "roe"
+        ]
+      },
+      {
+        "name": "Return on Cost (Stabilized Return on Cost)",
+        "formula": "Return on Cost = Stabilized NOI / Total Cost Basis",
+        "variables": "Stabilized NOI = projected stabilized net operating income; Total Cost Basis = purchase price + capital expenditures + leasing/carrying costs (all-in for a value-add plan)",
+        "definition": "The unleveraged stabilized yield on all-in cost for a value-add acquisition, measuring the return created by executing the business plan. Often used interchangeably with yield on cost for acquisitions rather than ground-up builds.",
+        "excel": "=StabilizedNOI_cell / TotalCost_cell. Layout: B1 Stabilized NOI 650000, B2 Purchase 8000000, B3 CapEx 1500000, B4 =B2+B3 (9500000), B5 =B1/B4 -> 6.84%. Pitfall: excluding the capital and leasing costs required to reach stabilization overstates the return.",
+        "whenToUse": "Value-add underwriting to compare the created yield against the market cap rate for stabilized product (the value-add spread).",
+        "institutional": "Compared to exit cap to quantify value creation and to size the spread that justifies execution risk.",
+        "boutique": "Confirms a reposition beats simply buying stabilized.",
+        "corporate": "Applied to renovation/expansion of owned facilities.",
+        "tags": [
+          "value-add",
+          "returns",
+          "cost",
+          "yield"
+        ]
+      },
+      {
+        "name": "Loan-to-Value (LTV)",
+        "formula": "LTV = Loan Amount / Property Value",
+        "variables": "Loan Amount = principal balance of the mortgage; Property Value = appraised value or purchase price (lesser of the two at origination)",
+        "definition": "The share of property value financed with debt, a primary lender measure of collateral cushion and borrower risk. Higher LTV means less equity cushion and higher default risk.",
+        "excel": "=Loan_cell / Value_cell. Layout: B1 Loan 5600000, B2 Value 8000000, B3 =B1/B2 -> 70%. Pitfall: lenders use the lesser of appraised value or purchase price; using a higher contract price than appraisal overstates allowable loan proceeds.",
+        "whenToUse": "Sizing a loan against collateral value and comparing leverage across deals and lenders.",
+        "institutional": "One of several binding constraints; the actual loan is the minimum across LTV, DSCR, and debt yield tests.",
+        "boutique": "Often the headline leverage figure quoted by borrowers and brokers.",
+        "corporate": "Relevant for secured corporate borrowings and covenant compliance.",
+        "tags": [
+          "debt",
+          "leverage",
+          "ltv",
+          "underwriting"
+        ]
+      },
+      {
+        "name": "Loan-to-Cost (LTC)",
+        "formula": "LTC = Loan Amount / Total Project Cost",
+        "variables": "Loan Amount = total loan (including future construction draws); Total Project Cost = land + hard costs + soft costs + financing + reserves (all-in)",
+        "definition": "The share of total project cost funded by debt, the leverage measure of choice for construction and development loans where there is no stabilized value yet.",
+        "excel": "=Loan_cell / TotalCost_cell. Layout: B1 Loan 6500000, B2 Total Cost 10000000, B3 =B1/B2 -> 65%. Pitfall: omitting soft costs, contingency, or financing carry from total cost understates the true leverage and required equity.",
+        "whenToUse": "Sizing construction/development loans and computing the developer's required equity (1 - LTC).",
+        "institutional": "Paired with LTV on completed value; lenders take the lesser of LTC and stabilized LTV.",
+        "boutique": "Determines how much cash equity a sponsor must raise for a build.",
+        "corporate": "Relevant for build-to-suit and expansion financing.",
+        "tags": [
+          "debt",
+          "development",
+          "ltc",
+          "construction"
+        ]
+      },
+      {
+        "name": "Debt Service Coverage Ratio (DSCR)",
+        "formula": "DSCR = NOI / Annual Debt Service",
+        "variables": "NOI = net operating income; Annual Debt Service = total annual principal + interest payments on the loan",
+        "definition": "How many times operating income covers the loan payment, the core lender test of a property's ability to service debt from its own cash flow. A DSCR of 1.25x means NOI is 125% of debt service.",
+        "excel": "=NOI_cell / DebtService_cell. Layout: B1 NOI 500000, B2 Annual Debt Service 400000, B3 =B1/B2 -> 1.25x. Pitfall: using interest-only debt service inflates DSCR versus the amortizing payment the loan will convert to; test DSCR on the amortizing constant.",
+        "whenToUse": "Loan sizing, covenant testing, and confirming a deal's income cushion above the payment.",
+        "institutional": "A binding sizing constraint (typical minimums often 1.20x-1.35x, asset dependent) and an ongoing covenant; stressed against higher rates and lower NOI.",
+        "boutique": "The ratio brokers cite when pre-qualifying a deal for financing.",
+        "corporate": "Appears as a maintenance covenant in secured facilities.",
+        "tags": [
+          "debt",
+          "coverage",
+          "dscr",
+          "underwriting"
+        ]
+      },
+      {
+        "name": "Debt Yield",
+        "formula": "Debt Yield = NOI / Loan Amount",
+        "variables": "NOI = net operating income; Loan Amount = total loan principal",
+        "definition": "The unleveraged return a lender would earn if it took the property back at the loan basis, independent of interest rate, amortization, and value. A cap-rate- and rate-agnostic measure of loan risk that lenders favor because it cannot be manipulated by low rates or long amortization.",
+        "excel": "=NOI_cell / Loan_cell. Layout: B1 NOI 500000, B2 Loan 6250000, B3 =B1/B2 -> 8.0%. Pitfall: unlike DSCR and LTV, debt yield is unaffected by rate or amortization by design; do not 'adjust' it for those.",
+        "whenToUse": "Lender loan sizing and risk screening, especially in low-rate environments where DSCR and LTV can be misleadingly generous.",
+        "institutional": "A key CMBS and balance-sheet sizing constraint (common minimums often 8%-10%); frequently the binding test in aggressive-rate markets.",
+        "boutique": "Increasingly quoted as lenders emphasize it over LTV.",
+        "corporate": "Less directly used by corporate borrowers.",
+        "tags": [
+          "debt",
+          "lender",
+          "debt-yield",
+          "underwriting"
+        ]
+      },
+      {
+        "name": "Loan Constant (Mortgage Constant)",
+        "formula": "Loan Constant = Annual Debt Service / Loan Amount",
+        "variables": "Annual Debt Service = annual principal + interest payments; Loan Amount = original loan principal",
+        "definition": "The annual debt service expressed as a percentage of the loan, capturing the combined cost of interest and amortization. It links leverage to returns: when the loan constant is below the cap rate, leverage is accretive (positive leverage).",
+        "excel": "Derive debt service with =PMT then divide: B1 rate 0.06, B2 amort years 30, B3 loan 6250000, B4 =-PMT(B1/12,B2*12,B3)*12 (annual DS), B5 =B4/B3 -> loan constant ~7.2%. Pitfall: an interest-only loan constant equals the interest rate; only amortizing loans have a constant above the rate.",
+        "whenToUse": "Testing positive vs. negative leverage and quickly converting between loan amount and debt service.",
+        "institutional": "Used in leverage analysis to confirm the cap rate exceeds the constant before levering up.",
+        "boutique": "A quick check that debt enhances rather than dilutes cash-on-cash return.",
+        "corporate": "Used to compare financing cost across amortization structures.",
+        "tags": [
+          "debt",
+          "leverage",
+          "loan-constant",
+          "returns"
+        ]
+      },
+      {
+        "name": "Break-Even Occupancy Ratio",
+        "formula": "Break-Even Occupancy = (Operating Expenses + Annual Debt Service) / Potential Gross Income",
+        "variables": "Operating Expenses = annual property operating expenses (excluding debt service and capital); Annual Debt Service = annual principal + interest; Potential Gross Income = gross income at 100% occupancy (PGI)",
+        "definition": "The occupancy level at which income exactly covers operating expenses plus debt service, i.e., the point of zero cash flow. It measures the downside cushion before the property cannot pay its bills.",
+        "excel": "=(Opex_cell + DebtService_cell) / PGI_cell. Layout: B1 Opex 200000, B2 Debt Service 320000, B3 PGI 750000, B4 =(B1+B2)/B3 -> 69.3%. Pitfall: PGI must be at 100% occupancy; using an already-vacancy-adjusted income (EGI) understates the break-even point.",
+        "whenToUse": "Assessing downside risk and how much occupancy can fall before the deal goes cash-flow negative.",
+        "institutional": "Stress-tested against submarket occupancy troughs; a large gap between market occupancy and break-even is a margin of safety.",
+        "boutique": "A key risk metric lenders and buyers cite for leveraged deals.",
+        "corporate": "Relevant for owner-occupiers gauging tenancy risk on partially leased assets.",
+        "tags": [
+          "risk",
+          "occupancy",
+          "break-even",
+          "debt"
+        ]
+      },
+      {
+        "name": "Maximum Loan by DSCR",
+        "formula": "Maximum Loan (DSCR) = NOI / (Minimum DSCR x Loan Constant)",
+        "variables": "NOI = net operating income; Minimum DSCR = lender's required coverage ratio; Loan Constant = annual debt service / loan amount at the quoted rate and amortization",
+        "definition": "The largest loan a property's income can support under a lender's coverage requirement. It converts a required DSCR and the loan's payment terms into a maximum principal.",
+        "excel": "Compute loan constant via =PMT, then =NOI/(MinDSCR*Constant). Layout: B1 NOI 500000, B2 Min DSCR 1.25, B3 Loan Constant 0.072, B4 =B1/(B2*B3) -> ~5,556,000. Pitfall: the loan constant must reflect the actual rate and amortization (and IO vs. amortizing) that will apply, or the sizing is wrong.",
+        "whenToUse": "Loan sizing to find the DSCR-constrained maximum, then comparing it to the LTV and debt-yield maxima.",
+        "institutional": "Run alongside LTV and debt-yield caps; the funded loan is the minimum of the three.",
+        "boutique": "Used to reverse-engineer achievable proceeds before going to lenders.",
+        "corporate": "Applied when structuring secured facilities against income-producing assets.",
+        "tags": [
+          "debt",
+          "loan-sizing",
+          "dscr",
+          "underwriting"
+        ]
+      },
+      {
+        "name": "Maximum Loan by Debt Yield",
+        "formula": "Maximum Loan (Debt Yield) = NOI / Minimum Debt Yield",
+        "variables": "NOI = net operating income; Minimum Debt Yield = lender's required debt yield (decimal)",
+        "definition": "The largest loan permitted under a lender's minimum debt-yield test, independent of rate and amortization. It caps proceeds based purely on income relative to loan basis.",
+        "excel": "=NOI_cell / MinDebtYield_cell. Layout: B1 NOI 500000, B2 Min Debt Yield 0.09, B3 =B1/B2 -> ~5,556,000. Pitfall: debt yield uses NOI over the loan, so it is unaffected by rate; do not blend in DSCR or LTV logic here.",
+        "whenToUse": "Loan sizing, particularly in low-rate markets where debt yield is often the binding constraint.",
+        "institutional": "A primary CMBS sizing test; frequently governs proceeds when rates are low.",
+        "boutique": "Increasingly used to set realistic proceeds expectations.",
+        "corporate": "Less commonly the borrower's focus.",
+        "tags": [
+          "debt",
+          "loan-sizing",
+          "debt-yield",
+          "underwriting"
+        ]
+      },
+      {
+        "name": "Monthly Loan Payment (PMT)",
+        "formula": "Payment = P x [ i(1+i)^n ] / [ (1+i)^n - 1 ]",
+        "variables": "P = loan principal; i = periodic (monthly) interest rate = annual rate / 12; n = total number of payments = years x 12",
+        "definition": "The level periodic payment that fully amortizes a loan over its term at a fixed rate. It underlies debt service, DSCR, and loan-constant calculations.",
+        "excel": "=PMT(rate/12, years*12, -loan). Layout: B1 annual rate 0.06, B2 years 30, B3 loan 6250000, B4 =PMT(B1/12, B2*12, -B3) -> ~37,481/month. Pitfall: PMT returns a negative number by convention; enter the principal as a negative (or negate the result) and remember the rate must be periodic (annual/12), not annual.",
+        "whenToUse": "Computing debt service for any amortizing fixed-rate loan and building amortization schedules.",
+        "institutional": "Embedded in loan models; interest-only periods are handled by using =IPMT or a zero-amortization payment for the IO window.",
+        "boutique": "The standard quick payment calculation for financing scenarios.",
+        "corporate": "Used for lease-vs-buy and financing cost comparisons.",
+        "tags": [
+          "debt",
+          "amortization",
+          "pmt",
+          "excel"
+        ]
+      },
+      {
+        "name": "Potential Gross Income (PGI / Gross Potential Rent)",
+        "formula": "PGI = Total Rentable SF x Market Rent per SF  (or Sum of All Units x Market Rent per Unit)",
+        "variables": "Total Rentable SF = leasable square footage; Market Rent per SF = achievable market rent per square foot; for multifamily, units x monthly market rent x 12",
+        "definition": "The gross income a property would generate at 100% occupancy at market rent, before any vacancy, credit loss, or expenses. It is the top line of the operating statement.",
+        "excel": "=RentableSF_cell * RentPSF_cell (annualized) or =Units * MonthlyRent * 12. Layout: B1 SF 50000, B2 Rent PSF 15, B3 =B1*B2 -> 750000. Pitfall: mixing in-place (contract) rents with market rents; PGI at market rent differs from gross scheduled rent at contract, and loss-to-lease bridges the two.",
+        "whenToUse": "Building the pro forma top line and computing vacancy, EGI, GRM, and break-even occupancy.",
+        "institutional": "Distinguishes market rent PGI from in-place gross scheduled rent to quantify loss-to-lease and mark-to-market upside.",
+        "boutique": "Often estimated from a rent roll plus market comps for smaller assets.",
+        "corporate": "Used to value the income potential of owned space considered for lease.",
+        "tags": [
+          "income",
+          "pro-forma",
+          "pgi",
+          "operating"
+        ]
+      },
+      {
+        "name": "Effective Gross Income (EGI)",
+        "formula": "EGI = PGI - Vacancy & Credit Loss + Other Income",
+        "variables": "PGI = potential gross income; Vacancy & Credit Loss = lost income from unoccupied space and uncollected rent; Other Income = parking, laundry, fees, reimbursements, and ancillary revenue",
+        "definition": "The realistic collected income a property produces, after adjusting gross potential rent for vacancy and adding ancillary revenue. It is the income base from which operating expenses are subtracted to reach NOI.",
+        "excel": "=PGI_cell - Vacancy_cell + OtherIncome_cell. Layout: B1 PGI 750000, B2 Vacancy 37500 (5%), B3 Other Income 20000, B4 =B1-B2+B3 -> 732500. Pitfall: double-counting tenant expense reimbursements in both other income and a net-expense line; be consistent about gross vs. net expense treatment.",
+        "whenToUse": "Every operating pro forma; EGI feeds NOI, operating expense ratio, and DSCR.",
+        "institutional": "Reimbursement income is modeled explicitly and tied to lease structures (NNN, gross, modified gross).",
+        "boutique": "Often simplified with a blended vacancy factor and lump-sum other income.",
+        "corporate": "Relevant when subleasing surplus owned space.",
+        "tags": [
+          "income",
+          "egi",
+          "operating",
+          "pro-forma"
+        ]
+      },
+      {
+        "name": "Net Operating Income (NOI)",
+        "formula": "NOI = Effective Gross Income - Operating Expenses",
+        "variables": "Effective Gross Income = collected income after vacancy plus other income; Operating Expenses = property taxes, insurance, utilities, management, repairs, and other recurring operating costs (excluding debt service, capital expenditures, depreciation, and income taxes)",
+        "definition": "The property's income after operating expenses but before financing, capital, and income taxes. It is the central measure of asset-level profitability and the numerator of cap rate, DSCR, debt yield, and yield on cost.",
+        "excel": "=EGI_cell - Opex_cell. Layout: B1 EGI 732500, B2 Opex 232500, B3 =B1-B2 -> 500000. Pitfall: NOI excludes debt service, capital expenditures, depreciation, and income taxes; slipping any of these above the line understates NOI and distorts every downstream metric. Reserves for replacement are sometimes deducted (below-the-line varies by convention).",
+        "whenToUse": "The foundation of nearly every valuation and financing metric in commercial real estate.",
+        "institutional": "Deducts an explicit capital reserve and normalizes for non-recurring items; consistency of NOI definition is scrutinized in due diligence.",
+        "boutique": "Broker NOI often omits reserves and management fees; re-underwrite before relying on it.",
+        "corporate": "Used to assess the operating contribution of income-producing real estate.",
+        "tags": [
+          "income",
+          "noi",
+          "operating",
+          "core"
+        ]
+      },
+      {
+        "name": "Operating Expense Ratio (OER)",
+        "formula": "OER = Operating Expenses / Effective Gross Income",
+        "variables": "Operating Expenses = total recurring operating expenses (excluding debt service, capital, depreciation, and income taxes); Effective Gross Income = collected income after vacancy plus other income",
+        "definition": "The share of collected income consumed by operating expenses, a measure of operating efficiency and expense burden. Rising OER over time can signal deteriorating management or aging systems.",
+        "excel": "=Opex_cell / EGI_cell. Layout: B1 Opex 232500, B2 EGI 732500, B3 =B1/B2 -> 31.7%. Pitfall: OER varies sharply by lease type; a NNN asset shows a low OER because tenants pay expenses directly, so compare only within like lease structures.",
+        "whenToUse": "Benchmarking operating efficiency against comparable properties and prior periods.",
+        "institutional": "Compared to segment benchmarks with expenses normalized for lease structure and reimbursements.",
+        "boutique": "A quick sanity check that expense assumptions are realistic versus comps.",
+        "corporate": "Used in facilities management to track occupancy cost efficiency.",
+        "tags": [
+          "operating",
+          "efficiency",
+          "oer",
+          "expenses"
+        ]
+      },
+      {
+        "name": "Vacancy Rate",
+        "formula": "Vacancy Rate = Vacant SF (or Units) / Total Rentable SF (or Units)",
+        "variables": "Vacant SF/Units = currently unoccupied leasable space or units; Total Rentable SF/Units = total leasable inventory",
+        "definition": "The share of space that is unoccupied, a core indicator of demand and pricing power. It drives the vacancy deduction from PGI in the pro forma.",
+        "excel": "=Vacant_cell / Total_cell. Layout: B1 Vacant SF 5000, B2 Total SF 50000, B3 =B1/B2 -> 10%. Pitfall: physical vacancy (space empty) differs from economic vacancy (rent uncollected including concessions and delinquency); underwriting should use the more conservative economic figure.",
+        "whenToUse": "Setting the vacancy assumption in a pro forma and gauging market or asset demand.",
+        "institutional": "Underwrites a stabilized vacancy plus a separate credit-loss reserve, benchmarked to submarket data.",
+        "boutique": "Often uses a single blended vacancy factor.",
+        "corporate": "Tracks occupancy of owned portfolios and surplus space.",
+        "tags": [
+          "operating",
+          "vacancy",
+          "occupancy",
+          "risk"
+        ]
+      },
+      {
+        "name": "Economic vs. Physical Occupancy",
+        "formula": "Physical Occupancy = Occupied SF / Total SF ; Economic Occupancy = Actual Collected Rent / Gross Potential Rent",
+        "variables": "Occupied SF = leased/occupied space; Total SF = total rentable space; Actual Collected Rent = rent actually collected; Gross Potential Rent = rent at 100% occupancy at market/scheduled rent",
+        "definition": "Physical occupancy measures how full the building is; economic occupancy measures how much of the potential rent is actually collected. Economic occupancy is lower when concessions, free rent, delinquency, or below-market leases exist, and is the more honest revenue indicator.",
+        "excel": "Physical: =OccSF/TotalSF. Economic: =CollectedRent/GPR. Layout: B1 Occupied SF 45000, B2 Total 50000, B3 =B1/B2 (90% physical); B4 Collected 630000, B5 GPR 750000, B6 =B4/B5 (84% economic). Pitfall: a building can be 95% physically occupied but far lower economically due to free rent and loss-to-lease; do not equate the two.",
+        "whenToUse": "Diagnosing the gap between how full a property looks and how much it actually earns.",
+        "institutional": "Both are tracked; the spread quantifies concession burn-off and mark-to-market upside.",
+        "boutique": "A reminder to look past physical occupancy in marketing materials.",
+        "corporate": "Relevant when evaluating sublease economics on owned space.",
+        "tags": [
+          "operating",
+          "occupancy",
+          "economic-occupancy",
+          "revenue"
+        ]
+      },
+      {
+        "name": "Net Absorption",
+        "formula": "Net Absorption = Space Occupied at End of Period - Space Occupied at Start of Period",
+        "variables": "Space Occupied at End = total occupied SF at period end; Space Occupied at Start = total occupied SF at period start (equivalently, gross move-ins minus move-outs plus/minus newly delivered occupied space)",
+        "definition": "The net change in occupied space over a period for a market or submarket, a demand-side indicator. Positive net absorption means tenants occupied more space than they vacated; negative means the reverse.",
+        "excel": "=EndOccupied_cell - StartOccupied_cell. Layout: B1 Start Occupied SF 9000000, B2 End Occupied SF 9250000, B3 =B2-B1 -> 250000 SF absorbed. Pitfall: net absorption is a market/demand metric, not a single-asset metric, and it can be negative; do not confuse it with gross leasing activity, which ignores move-outs.",
+        "whenToUse": "Assessing market health and demand trends when underwriting lease-up and rent growth.",
+        "institutional": "Tracked at submarket level against new supply to model vacancy trajectory and rent growth.",
+        "boutique": "A market-context check rather than a deal-level input.",
+        "corporate": "Informs site selection and expansion timing.",
+        "tags": [
+          "market",
+          "absorption",
+          "demand",
+          "leasing"
+        ]
+      },
+      {
+        "name": "Price per Square Foot",
+        "formula": "Price per SF = Purchase Price / Total Rentable SF",
+        "variables": "Purchase Price = total acquisition price (or value); Total Rentable SF = total leasable/rentable square footage",
+        "definition": "Acquisition price normalized per square foot, enabling comparison across differently sized assets and against replacement cost. A basis check that complements income-based valuation.",
+        "excel": "=Price_cell / SF_cell. Layout: B1 Price 8000000, B2 SF 50000, B3 =B1/B2 -> 160/SF. Pitfall: rentable vs. gross vs. usable SF differ; using gross building area instead of rentable SF understates price per rentable foot. Be consistent about the SF basis.",
+        "whenToUse": "Comparing sale comps and testing acquisition basis against replacement cost.",
+        "institutional": "Reconciled with income valuation and replacement cost; a low price per SF relative to replacement is a downside cushion.",
+        "boutique": "A common comp metric in commercial and industrial submarkets.",
+        "corporate": "Used to benchmark owned facility values.",
+        "tags": [
+          "valuation",
+          "basis",
+          "price-psf",
+          "comps"
+        ]
+      },
+      {
+        "name": "Price per Unit",
+        "formula": "Price per Unit = Purchase Price / Number of Units",
+        "variables": "Purchase Price = total acquisition price; Number of Units = total dwelling units (or keys for hotels, pads, etc.)",
+        "definition": "Acquisition price normalized per unit, the standard basis metric for multifamily and other unit-based property types. Enables quick comparison across differently sized apartment or hospitality assets.",
+        "excel": "=Price_cell / Units_cell. Layout: B1 Price 20000000, B2 Units 100, B3 =B1/B2 -> 200000/unit. Pitfall: unit mix (studios vs. three-bedrooms) affects value, so price per unit alone can mislead; pair it with price per SF and cap rate.",
+        "whenToUse": "Comparing multifamily or hospitality sale comps and quoting acquisition basis.",
+        "institutional": "Reconciled with price per SF, cap rate, and unit mix; outliers are investigated.",
+        "boutique": "A headline metric in multifamily brokerage.",
+        "corporate": "Less applicable outside residential/hospitality operators.",
+        "tags": [
+          "valuation",
+          "basis",
+          "price-per-unit",
+          "multifamily"
+        ]
+      },
+      {
+        "name": "Replacement Cost per Square Foot",
+        "formula": "Replacement Cost per SF = Total Cost to Rebuild / Total SF",
+        "variables": "Total Cost to Rebuild = land + hard costs + soft costs to construct a comparable building today; Total SF = total square footage of the improvements",
+        "definition": "The all-in cost to construct a comparable building today, on a per-square-foot basis. Buying well below replacement cost provides downside protection and a barrier to new competing supply.",
+        "excel": "=RebuildCost_cell / SF_cell. Layout: B1 Rebuild Cost 12500000, B2 SF 50000, B3 =B1/B2 -> 250/SF. Pitfall: replacement cost should include land and soft costs, not just hard construction costs; excluding them understates the true barrier to new supply.",
+        "whenToUse": "Testing whether an acquisition basis is defensible relative to the cost of new competing product.",
+        "institutional": "A standard downside check; acquiring meaningfully below replacement cost limits new-supply risk and supports rent durability.",
+        "boutique": "A quick gut-check that a deal's price per SF is below the cost to build new.",
+        "corporate": "Informs build-vs-buy decisions for owner-occupiers.",
+        "tags": [
+          "valuation",
+          "replacement-cost",
+          "basis",
+          "supply"
+        ]
+      }
+    ],
+    "companies": [
+      {
+        "name": "CBRE",
+        "type": "corporate",
+        "hq": "Dallas, Texas",
+        "goals": "Operates as a diversified, full-service commercial real estate services and investment firm, earning fees across leasing, capital markets (investment sales and debt/structured finance), property and facilities management, valuation, and project management, complemented by an investment-management arm and a development business.",
+        "notes": "Among the largest global full-service platforms. Analysts should note its heavy mix of recurring, contractual outsourcing/management revenue alongside transactional brokerage, which cushions it through cycles. Strong in institutional advisory and occupier (corporate) services.",
+        "tags": [
+          "brokerage",
+          "corporate",
+          "advisory",
+          "full-service",
+          "capital-markets"
+        ]
+      },
+      {
+        "name": "JLL (Jones Lang LaSalle)",
+        "type": "corporate",
+        "hq": "Chicago, Illinois",
+        "goals": "Full-service brokerage and advisory firm generating fees from leasing, capital markets, property/facilities management, project management, and advisory, plus a separately branded institutional investment-management business (LaSalle).",
+        "notes": "A leading global platform with deep occupier-services and corporate-outsourcing capabilities. Known for technology investment and integrated real estate services. Comparable in scope to CBRE as a top-tier institutional advisor.",
+        "tags": [
+          "brokerage",
+          "corporate",
+          "advisory",
+          "full-service",
+          "capital-markets"
+        ]
+      },
+      {
+        "name": "Cushman & Wakefield",
+        "type": "corporate",
+        "hq": "Chicago, Illinois",
+        "goals": "Full-service commercial real estate services firm earning fees across leasing, capital markets, property/facilities management, valuation, and project management, with a large occupier-services and property-management footprint.",
+        "notes": "One of the major global full-service platforms. Positioned alongside CBRE and JLL but with a relatively larger share of services/management revenue. Strong industrial, office, and retail advisory practices.",
+        "tags": [
+          "brokerage",
+          "corporate",
+          "advisory",
+          "full-service",
+          "capital-markets"
+        ]
+      },
+      {
+        "name": "Newmark",
+        "type": "corporate",
+        "hq": "New York, New York",
+        "goals": "Full-service commercial real estate advisory firm with particular strength in capital markets, debt and structured finance, and investment sales, alongside leasing, valuation, and property/facilities management.",
+        "notes": "Grew rapidly through recruiting and acquisitions; known for a capital-markets-forward, advisory-heavy positioning and marquee producer teams. Analysts should view it as a top-tier player especially weighted toward transactional capital markets.",
+        "tags": [
+          "brokerage",
+          "corporate",
+          "advisory",
+          "capital-markets",
+          "debt"
+        ]
+      },
+      {
+        "name": "Colliers",
+        "type": "corporate",
+        "hq": "Toronto, Ontario",
+        "goals": "Diversified professional services and investment-management firm in commercial real estate, earning fees from brokerage (leasing and capital markets), property management, valuation, project management, engineering/design, and a growing investment-management platform.",
+        "notes": "Global full-service platform operating on a partnership-influenced, entrepreneurial model. Has diversified deliberately toward recurring and investment-management revenue. Strong in secondary markets and outsourcing.",
+        "tags": [
+          "brokerage",
+          "corporate",
+          "advisory",
+          "full-service",
+          "investment-management"
+        ]
+      },
+      {
+        "name": "Savills",
+        "type": "corporate",
+        "hq": "London, England",
+        "goals": "Global full-service real estate advisor earning fees from transactional advisory (leasing, investment sales, capital markets), property and facilities management, valuation, and consultancy, with a fund-management arm.",
+        "notes": "UK-headquartered with a strong international and European footprint; in the US it operates a tenant-representation and occupier-focused advisory business (built from Savills Studley heritage). Analysts should note its residential and cross-border investment strengths.",
+        "tags": [
+          "brokerage",
+          "corporate",
+          "advisory",
+          "full-service",
+          "tenant-rep"
+        ]
+      },
+      {
+        "name": "Avison Young",
+        "type": "corporate",
+        "hq": "Toronto, Ontario",
+        "goals": "Full-service commercial real estate services firm operating on a principal-led, partnership-style model, earning fees from leasing, capital markets, property management, valuation, and advisory/consulting.",
+        "notes": "Positioned as a nimble, principal-owned alternative to the largest public platforms, having scaled through partner recruitment and acquisitions. Analysts should view it as a growth-oriented full-service challenger.",
+        "tags": [
+          "brokerage",
+          "corporate",
+          "advisory",
+          "full-service"
+        ]
+      },
+      {
+        "name": "Eastdil Secured",
+        "type": "boutique",
+        "hq": "New York, New York",
+        "goals": "Specialized capital-markets advisor focused on institutional investment sales and debt/structured finance for large, complex assets and portfolios, earning advisory and transaction fees on major property and entity-level deals.",
+        "notes": "Widely regarded as a premier institutional capital-markets advisor bridging real estate brokerage and investment banking. Distinguished by its focus on trophy assets, large portfolios, recapitalizations, and sophisticated institutional counterparties rather than commodity leasing or management services.",
+        "tags": [
+          "capital-markets",
+          "advisory",
+          "boutique",
+          "investment-sales",
+          "debt"
+        ]
+      },
+      {
+        "name": "Boutique investment-sales & capital-markets advisory shops",
+        "type": "boutique",
+        "goals": "Specialized advisory firms that concentrate on investment sales and/or debt and equity placement within a defined market, asset class, or deal-size band, earning transaction and advisory fees rather than recurring management income.",
+        "notes": "Compete on senior-level attention, deep local or product expertise, and relationships rather than breadth of services. Unlike full-service institutional shops, they typically lack property/facilities management and large corporate-outsourcing arms, so revenue is more transaction-dependent and cyclical. Often organized around star producer teams.",
+        "tags": [
+          "capital-markets",
+          "advisory",
+          "boutique",
+          "investment-sales",
+          "structural"
+        ]
+      },
+      {
+        "name": "Tenant-representation specialists",
+        "type": "boutique",
+        "goals": "Advisory firms that exclusively or primarily represent occupiers (tenants) in leasing and site-selection, avoiding landlord assignments to eliminate conflicts of interest; compensated through commissions and advisory/consulting fees.",
+        "notes": "Positioning centers on unconflicted alignment with the occupier, portfolio strategy, lease negotiation, and workplace/location advisory. Differ from full-service shops that represent both landlords and tenants. Analysts should understand the conflict-free value proposition as the core differentiator.",
+        "tags": [
+          "tenant-rep",
+          "advisory",
+          "boutique",
+          "occupier",
+          "leasing",
+          "structural"
+        ]
+      },
+      {
+        "name": "Niche property-type specialists",
+        "type": "boutique",
+        "goals": "Advisory and brokerage firms concentrated on a single property type or subsector (e.g., multifamily, hospitality, self-storage, seniors housing, medical office, data centers, net lease), earning transaction and advisory fees within that vertical.",
+        "notes": "Compete on deep sector knowledge, specialized buyer/seller networks, and product-specific underwriting insight. Differ from full-service generalists by trading breadth for depth. Valuable when a property type has distinct operating, financing, or valuation dynamics.",
+        "tags": [
+          "advisory",
+          "boutique",
+          "specialist",
+          "niche",
+          "structural"
+        ]
+      },
+      {
+        "name": "Blackstone (Real Estate)",
+        "type": "institutional",
+        "hq": "New York, New York",
+        "goals": "Global alternative-asset manager whose real estate business raises and deploys institutional and private capital across opportunistic, core-plus, and debt strategies, earning management fees and performance/carried interest by acquiring, improving, and realizing property investments.",
+        "notes": "One of the largest private real estate investors globally. Analysts should know it operates across the risk spectrum, including large open-ended vehicles and a real estate debt platform, and has been a major mover in sectors like logistics, rental housing, and data centers.",
+        "tags": [
+          "institutional",
+          "owner",
+          "investor",
+          "asset-management",
+          "private-equity",
+          "debt"
+        ]
+      },
+      {
+        "name": "Brookfield",
+        "type": "institutional",
+        "goals": "Global alternative-asset manager and long-duration owner-operator investing across real estate (and infrastructure, renewables, and private equity), earning management fees, carried interest, and operating income by owning and managing large, often core and value-add, real assets.",
+        "notes": "Known for an owner-operator philosophy and appetite for large, complex, capital-intensive assets and portfolios, including office, retail, logistics, and mixed-use. Analysts should distinguish its permanent-capital, operations-intensive approach from purely financial sponsors.",
+        "tags": [
+          "institutional",
+          "owner",
+          "operator",
+          "investor",
+          "asset-management"
+        ]
+      },
+      {
+        "name": "Starwood Capital Group",
+        "type": "institutional",
+        "hq": "Miami, Florida",
+        "goals": "Private investment firm focused on real estate and related sectors, raising opportunistic and value-add funds plus a real estate debt/lending platform, earning management fees and carried interest across acquisition, development, and credit strategies.",
+        "notes": "Known for opportunistic, cycle-timing investing across many property types (hospitality, multifamily, and others) and for an affiliated commercial real estate lending/debt business. Analysts should note its blend of equity and credit strategies.",
+        "tags": [
+          "institutional",
+          "owner",
+          "investor",
+          "private-equity",
+          "debt",
+          "asset-management"
+        ]
+      },
+      {
+        "name": "Related Companies",
+        "type": "institutional",
+        "hq": "New York, New York",
+        "goals": "Privately held developer, owner, and manager pursuing large-scale mixed-use development, along with residential (including affordable), commercial, and investment-management activities, earning development profits, fees, and operating income.",
+        "notes": "Known for landmark, master-planned mixed-use megaprojects and integrated development-through-management capabilities. Analysts should view it as a vertically integrated developer with significant residential and affordable-housing exposure alongside trophy commercial projects.",
+        "tags": [
+          "institutional",
+          "developer",
+          "owner",
+          "mixed-use",
+          "residential"
+        ]
+      },
+      {
+        "name": "Hines",
+        "type": "institutional",
+        "hq": "Houston, Texas",
+        "goals": "Privately owned global real estate developer, investor, and manager that develops, acquires, and operates properties and manages capital on behalf of institutional investors, earning development profits, investment returns, and management fees.",
+        "notes": "Known for a strong development and design-quality reputation across office and increasingly diversified property types, with a global footprint and an institutional fund-management platform. Analysts should note its vertically integrated development-and-investment-management model.",
+        "tags": [
+          "institutional",
+          "developer",
+          "owner",
+          "investor",
+          "asset-management"
+        ]
+      },
+      {
+        "name": "Tishman Speyer",
+        "type": "institutional",
+        "hq": "New York, New York",
+        "goals": "Privately held developer, owner, and operator of primarily office and mixed-use assets in major global gateway cities, raising institutional capital and earning development profits, operating income, and management fees.",
+        "notes": "Known for trophy office assets and marquee developments in top-tier markets, with a vertically integrated development, operating, and fund-management platform. Analysts should associate it with gateway-city, institutional-grade office and mixed-use.",
+        "tags": [
+          "institutional",
+          "developer",
+          "owner",
+          "operator",
+          "office"
+        ]
+      },
+      {
+        "name": "Prologis",
+        "type": "institutional",
+        "hq": "San Francisco, California",
+        "goals": "Publicly traded REIT specializing in logistics and industrial real estate, generating rental income from a global portfolio of distribution and warehouse facilities, plus development profits and fees from managed investment ventures.",
+        "notes": "A leading global owner-operator and developer of logistics real estate, positioned around supply-chain and e-commerce demand. Analysts should note its scale in industrial, land bank/development pipeline, and strategic-capital (fund-management) business.",
+        "tags": [
+          "institutional",
+          "reit",
+          "owner",
+          "developer",
+          "industrial",
+          "logistics"
+        ]
+      },
+      {
+        "name": "Boston Properties (BXP)",
+        "type": "institutional",
+        "hq": "Boston, Massachusetts",
+        "goals": "Publicly traded REIT focused on premier, primarily office (and increasingly life-science and mixed-use) properties in a select set of high-barrier gateway markets, generating rental income plus development gains.",
+        "notes": "One of the largest owner-operators and developers of Class A office in top US markets. Analysts should note its concentration in premier office/lab assets in supply-constrained coastal markets and its development capability.",
+        "tags": [
+          "institutional",
+          "reit",
+          "owner",
+          "developer",
+          "office",
+          "life-science"
+        ]
+      },
+      {
+        "name": "Simon Property Group",
+        "type": "institutional",
+        "hq": "Indianapolis, Indiana",
+        "goals": "Publicly traded retail REIT that owns, develops, and operates malls, premium outlets, and mixed-use retail destinations, generating rental and percentage-rent income plus ancillary and investment revenue.",
+        "notes": "A leading owner-operator of high-quality regional malls and outlet centers, with an international presence and investments in retail brands/platforms. Analysts should understand its focus on productive, destination retail and active asset management amid retail sector evolution.",
+        "tags": [
+          "institutional",
+          "reit",
+          "owner",
+          "operator",
+          "retail",
+          "mixed-use"
+        ]
+      },
+      {
+        "name": "Walker & Dunlop",
+        "type": "corporate",
+        "hq": "Bethesda, Maryland",
+        "goals": "Commercial real estate finance and advisory firm that originates and services loans (with a large multifamily focus), acting as an agency (GSE) lending partner and arranging debt and equity, earning origination fees, servicing income, and advisory/brokerage fees.",
+        "notes": "A major participant in multifamily and commercial lending, notably as an approved agency lender, plus investment sales and capital advisory. Analysts should note its blend of loan origination, mortgage servicing (recurring income), and brokerage.",
+        "tags": [
+          "lender",
+          "debt",
+          "agency-lending",
+          "multifamily",
+          "capital-markets"
+        ]
+      },
+      {
+        "name": "Berkadia",
+        "type": "corporate",
+        "goals": "Commercial real estate (heavily multifamily) firm providing mortgage banking, investment sales, and servicing, originating loans including through agency channels and arranging debt/equity, earning origination, servicing, and brokerage fees.",
+        "notes": "A joint-venture-owned platform prominent in multifamily debt origination, loan servicing, and investment sales. Analysts should note the combined mortgage-banking-plus-investment-sales model and its role as an agency lending partner.",
+        "tags": [
+          "lender",
+          "debt",
+          "agency-lending",
+          "multifamily",
+          "capital-markets",
+          "servicing"
+        ]
+      },
+      {
+        "name": "Agency lending channel (Fannie Mae / Freddie Mac DUS)",
+        "type": "other",
+        "goals": "Government-sponsored-enterprise-backed multifamily lending channel in which approved lenders originate loans to GSE guidelines and share credit risk (e.g., Fannie Mae's Delegated Underwriting and Servicing / DUS model), with the GSEs providing liquidity and guarantees; lenders earn origination and servicing income.",
+        "notes": "Provides consistent, through-cycle liquidity for multifamily (including affordable and workforce housing). Pricing is spread over benchmark rates and is generally competitive due to GSE liquidity and guarantees. DUS features risk-sharing that aligns lender underwriting with GSE standards. Analysts should treat this as the backbone of multifamily debt.",
+        "tags": [
+          "lender",
+          "debt",
+          "agency-lending",
+          "gse",
+          "multifamily",
+          "structural"
+        ]
+      },
+      {
+        "name": "Life-insurance-company lenders",
+        "type": "other",
+        "goals": "Insurance companies that originate commercial mortgages to match long-duration liabilities with stable, income-producing real estate loans, holding the loans on balance sheet and earning interest income.",
+        "notes": "Typically target lower-leverage, high-quality, well-located assets with strong sponsors, offering long, often fixed-rate terms at competitive spreads. Pricing reflects their liability-matching needs and conservative risk appetite. Occupy the lower-risk, senior portion of the capital stack. Analysts should view them as patient, relationship-driven balance-sheet lenders.",
+        "tags": [
+          "lender",
+          "debt",
+          "life-company",
+          "balance-sheet",
+          "senior-debt",
+          "structural"
+        ]
+      },
+      {
+        "name": "CMBS conduit lenders",
+        "type": "other",
+        "goals": "Lenders that originate commercial mortgages specifically to pool and securitize them into commercial mortgage-backed securities sold to bond investors, earning origination and securitization profits rather than holding loans long-term.",
+        "notes": "Pricing is driven by bond-market spreads and execution, enabling loans across many markets and property types, often at higher leverage than life companies but with more rigid, standardized servicing and limited flexibility post-closing. Occupy senior/first-mortgage positions. Analysts should note sensitivity to capital-markets conditions and the originate-to-distribute model.",
+        "tags": [
+          "lender",
+          "debt",
+          "cmbs",
+          "conduit",
+          "securitization",
+          "senior-debt",
+          "structural"
+        ]
+      },
+      {
+        "name": "Debt funds",
+        "type": "other",
+        "goals": "Private investment vehicles that raise capital to originate or acquire commercial real estate loans, typically bridge, transitional, mezzanine, or construction debt, earning interest income and fees plus returns to fund investors.",
+        "notes": "Provide flexible, higher-leverage, or transitional financing that banks and agencies may avoid, generally at higher rates reflecting greater risk and speed/certainty of execution. Occupy senior-transitional through mezzanine positions in the capital stack. Analysts should view them as filling gaps left by regulated balance-sheet lenders.",
+        "tags": [
+          "lender",
+          "debt",
+          "debt-fund",
+          "bridge",
+          "mezzanine",
+          "structural"
+        ]
+      },
+      {
+        "name": "Banks (commercial real estate lending)",
+        "type": "other",
+        "goals": "Depository institutions (money-center, regional, and community banks) that originate commercial real estate loans, including construction and shorter-term financing, funded by deposits and held on balance sheet, earning net interest income and often seeking broader banking relationships.",
+        "notes": "Pricing reflects funding costs, capital/regulatory requirements, and relationship value; banks are major providers of construction and floating-rate debt but adjust appetite with regulation and credit cycles. Occupy senior positions, frequently with recourse. Analysts should note relationship-driven lending and cyclicality tied to regulation and deposits.",
+        "tags": [
+          "lender",
+          "debt",
+          "bank",
+          "construction",
+          "senior-debt",
+          "structural"
+        ]
+      }
+    ],
+    "markets": [
+      {
+        "name": "New York City",
+        "description": "The deepest and most liquid commercial real estate market in the US, anchored by finance, legal, media, technology, and a growing life science cluster. Manhattan office demand remains bifurcated between trophy Class A towers and struggling commodity stock, driving a persistent flight to quality. A dense, transit-oriented population supports one of the world's most valuable multifamily and street retail markets, though rent regulation shapes underwriting on much of the residential stock. Constrained land and complex entitlement keep new supply expensive and slow to deliver.",
+        "assetTypes": [
+          "office",
+          "multifamily",
+          "retail",
+          "hospitality",
+          "life science"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Global capital gravitates here for scale, liquidity, and long-term store-of-value, but the office recovery is highly submarket-specific with Park Avenue and Hudson Yards outperforming aging Midtown and Downtown commodity space. Watch conversion activity as obsolete office is repositioned to residential. Rent stabilization and property tax burden are the key risks for multifamily investors.",
+        "tags": [
+          "gateway",
+          "coastal",
+          "primary"
+        ]
+      },
+      {
+        "name": "Los Angeles",
+        "description": "A sprawling, polycentric metro powered by entertainment and media, international trade through its ports, aerospace, and a large consumer economy. The industrial market tied to the San Pedro Bay port complex is among the most sought-after logistics real estate in the country, with severe land constraints supporting durable demand. Office is uneven, with creative office and media-driven submarkets diverging from traditional CBD towers. Housing undersupply underpins a resilient multifamily thesis despite regulatory friction.",
+        "assetTypes": [
+          "industrial",
+          "multifamily",
+          "office",
+          "retail",
+          "hospitality"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Infill industrial near the ports commands premium pricing given near-zero developable land. Multifamily investors must navigate rent control and tenant-protection ordinances that vary by jurisdiction. Downtown LA office faces elevated vacancy while Westside media and tech submarkets hold up better.",
+        "tags": [
+          "gateway",
+          "coastal",
+          "primary"
+        ]
+      },
+      {
+        "name": "San Francisco Bay Area",
+        "description": "The epicenter of US technology and venture capital, spanning San Francisco, the Peninsula, Silicon Valley, and the East Bay. Office demand is tightly correlated to tech hiring and, increasingly, to AI-driven expansion that has begun to re-energize select submarkets after a sharp pandemic-era downturn. A world-leading life science cluster around South San Francisco and the Peninsula supports specialized lab demand. Chronic housing shortage and high barriers to development sustain multifamily fundamentals.",
+        "assetTypes": [
+          "office",
+          "life science",
+          "multifamily",
+          "industrial",
+          "data center"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "High beta market with outsized upside and downside tied to the tech cycle. AI tenant demand is a swing factor concentrating leasing momentum in specific San Francisco and Silicon Valley nodes while commodity office lags. Life science oversupply and biotech funding cycles are the key risk for lab assets.",
+        "tags": [
+          "gateway",
+          "coastal",
+          "primary",
+          "tech"
+        ]
+      },
+      {
+        "name": "Chicago",
+        "description": "The primary commercial hub of the Midwest with a diversified economy spanning finance, insurance, professional services, manufacturing, and a major logistics function. Its central geography and dense rail and interstate network make it a critical national distribution point, supporting a large industrial market. A deep, relatively affordable multifamily base and a downtown office market undergoing quality-driven repricing define the investment landscape.",
+        "assetTypes": [
+          "industrial",
+          "office",
+          "multifamily",
+          "retail"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Attractive entry pricing and yield relative to coastal gateways, but investors weigh state and city fiscal pressures and property tax uncertainty. Industrial along the I-55 and I-80 corridors is a national logistics play. CBD office faces a widening gap between premium and commodity assets.",
+        "tags": [
+          "gateway",
+          "midwest",
+          "primary"
+        ]
+      },
+      {
+        "name": "Boston",
+        "description": "A knowledge economy anchored by elite universities, healthcare systems, and the largest life science cluster in the world in Cambridge and the surrounding suburbs. Demand for lab and R&D space, technology office, and highly educated talent gives the market a defensive, innovation-driven character. Constrained geography and dense entitlement processes limit supply across most product types, supporting long-term multifamily and lab fundamentals.",
+        "assetTypes": [
+          "life science",
+          "office",
+          "multifamily",
+          "industrial",
+          "retail"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Global gateway for life science capital, though a recent wave of lab deliveries has pushed vacancy up and requires careful submarket selection between Cambridge core and less-proven suburban nodes. Multifamily benefits from a large, stable student and professional renter base. Biotech funding cycles drive lab absorption.",
+        "tags": [
+          "gateway",
+          "coastal",
+          "primary",
+          "life-science"
+        ]
+      },
+      {
+        "name": "Washington DC",
+        "description": "A defensive market whose fundamentals are anchored by the federal government, defense and government-services contractors, and a growing technology and data center presence in Northern Virginia. The office market is heavily influenced by federal leasing patterns and return-to-office policy, while Northern Virginia has become the largest data center hub on the planet. A stable, high-income professional population supports multifamily across the metro.",
+        "assetTypes": [
+          "office",
+          "data center",
+          "multifamily",
+          "retail"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Data center demand in Loudoun and Prince William counties is a defining, power-constrained growth story attracting hyperscale and institutional capital. Office faces structural headwinds from federal footprint reduction and hybrid work. Multifamily is favored for its stability and government-linked demand base.",
+        "tags": [
+          "gateway",
+          "primary",
+          "data-center"
+        ]
+      },
+      {
+        "name": "Seattle",
+        "description": "A technology and innovation hub driven by cloud computing, e-commerce, aerospace, and a deep pool of engineering talent, with global corporate headquarters anchoring demand. Office fundamentals track major tech employers closely, while AI investment is a growing tailwind. Strong in-migration and geographic and regulatory supply constraints support multifamily, and proximity to the Ports of Seattle and Tacoma underpins industrial logistics.",
+        "assetTypes": [
+          "office",
+          "multifamily",
+          "industrial",
+          "life science",
+          "data center"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "High-growth, high-beta profile tied to a concentrated set of tech employers, which is both a strength and a concentration risk. South Lake Union and the Eastside outperform the traditional CBD. Emerging life science cluster adds diversification. Watch local business tax and regulatory environment.",
+        "tags": [
+          "gateway",
+          "coastal",
+          "primary",
+          "tech"
+        ]
+      },
+      {
+        "name": "Dallas-Fort Worth",
+        "description": "One of the fastest-growing large metros in the country, powered by sustained corporate relocations, a business-friendly and low-tax environment, and a diversified base spanning finance, technology, logistics, and manufacturing. Abundant developable land supports prolific construction across industrial, multifamily, and office, making it a national bellwether for Sunbelt growth. Its central location and airport and highway infrastructure make it a premier distribution hub.",
+        "assetTypes": [
+          "industrial",
+          "multifamily",
+          "office",
+          "retail",
+          "data center"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Deep, liquid Sunbelt market favored for population and job growth and pro-business policy. The primary risk is supply: ample land enables heavy deliveries that can pressure occupancy and rents in oversupplied submarkets. Corporate relocations continue to drive premium office demand in nodes like Legacy and Uptown.",
+        "tags": [
+          "sunbelt",
+          "growth",
+          "primary"
+        ]
+      },
+      {
+        "name": "Austin",
+        "description": "A high-growth technology and innovation capital that has attracted major corporate expansions and a steady inflow of skilled talent, supported by the University of Texas, a vibrant startup ecosystem, and a business-friendly climate. Semiconductor and advanced manufacturing investment adds an industrial dimension. Rapid in-migration has driven intense multifamily and office development, giving the market a boom-and-digest cadence.",
+        "assetTypes": [
+          "office",
+          "multifamily",
+          "industrial",
+          "data center",
+          "retail"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Premier growth story with strong long-term demographic and employer tailwinds, but currently working through a significant supply overhang in multifamily and office that pressures rents and lease-up in the near term. Semiconductor fabs and tech campuses anchor suburban submarkets. A market for patient capital comfortable with volatility.",
+        "tags": [
+          "sunbelt",
+          "growth",
+          "tech"
+        ]
+      },
+      {
+        "name": "Atlanta",
+        "description": "The commercial capital of the Southeast, with a diversified economy spanning logistics, film and media, fintech, corporate headquarters, and healthcare. The world's busiest airport and extensive interstate network make it a dominant distribution hub, driving a large and active industrial market. Relative affordability and steady in-migration support broad-based multifamily demand across a sprawling, multi-nodal metro.",
+        "assetTypes": [
+          "industrial",
+          "multifamily",
+          "office",
+          "retail",
+          "data center"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Balanced Sunbelt exposure with strong logistics fundamentals and a growing data center corridor drawn by power availability. Suburban office nodes like Midtown and Central Perimeter outperform, while some submarkets carry elevated vacancy. Supply discipline varies by product type and submarket.",
+        "tags": [
+          "sunbelt",
+          "growth",
+          "primary"
+        ]
+      },
+      {
+        "name": "Miami / South Florida",
+        "description": "A gateway to Latin America and an increasingly global financial and business center, spanning Miami-Dade, Broward, and Palm Beach. An influx of financial services, wealth management, and technology firms, combined with significant domestic and international in-migration and no state income tax, has driven exceptional demand. Trade through PortMiami and Port Everglades supports industrial, while tourism anchors a deep hospitality market. Land and coastal constraints limit supply in core areas.",
+        "assetTypes": [
+          "office",
+          "multifamily",
+          "industrial",
+          "hospitality",
+          "retail"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Rare Sunbelt market with genuine trophy office rent growth driven by financial-firm relocations to Brickell and Palm Beach. International capital and wealth migration provide a distinctive demand base. Key risks include insurance cost escalation, climate and flood exposure, and affordability pressure. Condo and luxury residential dynamics are a market of their own.",
+        "tags": [
+          "sunbelt",
+          "coastal",
+          "growth",
+          "gateway"
+        ]
+      },
+      {
+        "name": "Phoenix",
+        "description": "A leading Sunbelt growth market driven by affordability-fueled in-migration, a major semiconductor and advanced manufacturing buildout, logistics, and data centers. Abundant flat, developable land has enabled large-scale industrial and multifamily construction, positioning the metro as a national leader in new manufacturing investment. Strong population and job growth underpin housing demand across a fast-expanding footprint.",
+        "assetTypes": [
+          "industrial",
+          "multifamily",
+          "data center",
+          "office",
+          "retail"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Semiconductor fabs and their supply chains are transforming the West Valley industrial market and creating durable demand. Data center growth is significant but increasingly gated by power and water. The main risk is supply-driven softness as heavy multifamily and industrial deliveries meet the pace of absorption. Water availability is a long-term structural consideration.",
+        "tags": [
+          "sunbelt",
+          "growth",
+          "primary"
+        ]
+      },
+      {
+        "name": "Nashville",
+        "description": "A breakout growth market anchored by healthcare and healthcare-management headquarters, music and entertainment, tourism, higher education, and expanding corporate and technology operations. Strong in-migration, a business-friendly environment, and a vibrant urban core have driven robust office, multifamily, and hospitality demand. The metro has punched above its size in corporate relocations and downtown development.",
+        "assetTypes": [
+          "office",
+          "multifamily",
+          "hospitality",
+          "industrial",
+          "retail"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Investor favorite for its diversified growth and quality-of-life-driven migration, with healthcare providing a stable employment anchor. Tourism supports an outsized hospitality market centered downtown. Near-term risk is concentrated supply in urban-core multifamily and office. A deepening but still-maturing institutional market.",
+        "tags": [
+          "sunbelt",
+          "growth"
+        ]
+      },
+      {
+        "name": "Charlotte",
+        "description": "A major US banking center, second in financial-sector employment to New York, complemented by fintech, energy, and professional services. Pro-business policy, relative affordability, and steady in-migration from higher-cost markets support broad demand. Its position on the East Coast logistics corridor and a growing airport underpin industrial, while a young, growing professional population drives multifamily.",
+        "assetTypes": [
+          "office",
+          "multifamily",
+          "industrial",
+          "retail",
+          "data center"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Financial-services concentration provides a strong office anchor centered in Uptown and South End, though it also ties the market to banking-sector fortunes. Consistent population growth supports durable multifamily fundamentals. Supply in trendy submarkets like South End bears watching. An increasingly institutional Sunbelt target.",
+        "tags": [
+          "sunbelt",
+          "growth"
+        ]
+      },
+      {
+        "name": "Denver",
+        "description": "A diversified Mountain West hub spanning energy, technology, aerospace, healthcare, and financial services, with a highly educated workforce and strong quality-of-life-driven in-migration. Its role as the regional capital of the Rocky Mountain region supports office and a growing industrial logistics function along the I-25 and I-70 corridors and near Denver International Airport. Lifestyle appeal sustains multifamily demand.",
+        "assetTypes": [
+          "office",
+          "multifamily",
+          "industrial",
+          "retail",
+          "data center"
+        ],
+        "serviceLines": [
+          "leasing",
+          "capital markets",
+          "investment sales",
+          "lender"
+        ],
+        "notes": "Balanced growth market valued for economic diversity and talent attraction, offering a middle ground between coastal gateways and higher-beta Sunbelt metros. Downtown office recovery is uneven and quality-driven. Multifamily has absorbed substantial new supply. Energy-sector exposure adds cyclical sensitivity.",
+        "tags": [
+          "growth",
+          "mountain-west"
+        ]
+      }
+    ],
+    "roles": [
+      {
+        "title": "Analyst — Investment Sales / Capital Markets",
+        "category": "capital markets",
+        "responsibilities": "Builds and maintains cash-flow models and valuations for properties being marketed for sale; underwrites rent rolls, operating statements, and market comps; drafts offering memoranda (OMs), broker opinions of value (BOVs), and pitch/pursuit materials; runs sensitivity and returns analysis; supports tour logistics and buyer/investor tracking during the marketing and closing process.",
+        "skills": "Advanced Excel financial modeling, Argus Enterprise, discounted cash flow and cap-rate analysis, CoStar/RCA/comps research, PowerPoint and OM production, attention to detail, ability to work long hours under deadline.",
+        "comp": "Typical structure: modest base salary plus a discretionary year-end bonus tied to team deal volume and individual performance; on high-producing teams total comp can be meaningful in strong markets but is cyclical. Ranges vary widely by market and team — treat any figure as typical, not guaranteed.",
+        "notes": "Entry point into brokerage capital markets. Strong analysts pair fast, accurate modeling with clean deliverables and market fluency; the best begin building relationships early and are groomed toward a producer (revenue-generating) track.",
+        "tags": [
+          "capital-markets",
+          "investment-sales",
+          "analyst"
+        ]
+      },
+      {
+        "title": "Associate — Investment Sales / Capital Markets",
+        "category": "capital markets",
+        "responsibilities": "Owns underwriting and pricing for active listings; leads OM and pitch-book production; manages the analyst(s) and the deal process from pursuit through closing; interfaces with buyers, coordinates due diligence, and increasingly participates in pitches and client relationships; begins sourcing and originating listing opportunities.",
+        "skills": "Deal-process management, advanced valuation and Argus, negotiation support, client communication, market relationship-building, presentation delivery, mentoring junior staff.",
+        "comp": "Typical structure: base salary plus larger performance/commission-linked bonus as the associate begins contributing to origination; on producer tracks a growing share of comp shifts toward deal-based commission splits. Broadly, total comp exceeds analyst level but remains cyclical — figures are typical, not fixed.",
+        "notes": "Transition role from execution toward production. Strong performers show they can source business and manage clients, not just underwrite — the key gate to becoming a VP/producer.",
+        "tags": [
+          "capital-markets",
+          "investment-sales",
+          "associate"
+        ]
+      },
+      {
+        "title": "Vice President — Investment Sales / Capital Markets",
+        "category": "capital markets",
+        "responsibilities": "Producer role: sources and wins listing assignments, prices and pitches deals, manages client relationships, and quarterbacks execution to closing; leads negotiations between buyers and sellers; oversees a team of associates/analysts producing underwriting and marketing; builds and defends a book of repeat institutional and private clients.",
+        "skills": "Origination and business development, deep market and pricing judgment, negotiation, relationship management, team leadership, poise in client-facing settings.",
+        "comp": "Typical structure: primarily commission-based with modest or no base draw; VPs earn a share of deal fees per the team/firm split schedule, so comp is directly tied to closed volume and highly variable year to year. Any range is typical and cyclical, not a guarantee.",
+        "notes": "First fully revenue-accountable level. Distinguished by a durable client book and consistent closings across cycles; the strongest VPs scale into senior producers running their own teams.",
+        "tags": [
+          "capital-markets",
+          "investment-sales",
+          "vice-president",
+          "producer"
+        ]
+      },
+      {
+        "title": "Director / Senior Director — Investment Sales / Capital Markets",
+        "category": "capital markets",
+        "responsibilities": "Senior producer leading significant assignments and key client relationships; sets pricing and go-to-market strategy on marquee deals; mentors and manages VPs, associates, and analysts; contributes to team strategy, recruiting, and market positioning; often specializes by product type (office, industrial, multifamily, retail) or client segment.",
+        "skills": "Sophisticated origination, institutional relationship management, complex negotiation, market leadership and thought leadership, team building and P&L awareness.",
+        "comp": "Typical structure: commission-based on a favorable split, scaling with production and team output; senior producers may also receive overrides on team deals. Comp is largely eat-what-you-kill and cyclical — treat ranges as typical only.",
+        "notes": "Bridge between individual producer and platform leadership. Strong performers combine a large, resilient book with the ability to develop the next generation of producers.",
+        "tags": [
+          "capital-markets",
+          "investment-sales",
+          "director",
+          "senior-director",
+          "producer"
+        ]
+      },
+      {
+        "title": "Managing Director — Investment Sales / Capital Markets",
+        "category": "capital markets",
+        "responsibilities": "Top-producer and/or practice leader: anchors the most important institutional relationships, wins flagship assignments, and shapes the team's or region's strategy; may lead a market, product group, or the broader capital-markets platform; oversees recruiting, mentoring, and the economics of the team; represents the firm at the most senior client levels.",
+        "skills": "Elite origination and relationship capital, platform and people leadership, strategic vision, negotiation at the highest level, recruiting and retention.",
+        "comp": "Typical structure: commission on a premium split plus potential team overrides and, in some platforms, equity or profit participation; the largest producers earn substantially more than other levels but comp remains production-driven and cyclical. Ranges are typical, not firm-specific.",
+        "notes": "Rainmaker tier. Defined by an outsized, defensible book and influence over the platform; the very best are known names within their product niche and market.",
+        "tags": [
+          "capital-markets",
+          "investment-sales",
+          "managing-director",
+          "producer"
+        ]
+      },
+      {
+        "title": "Tenant Representation Broker — Leasing",
+        "category": "leasing",
+        "responsibilities": "Represents occupiers (tenants) in finding, negotiating, and securing space; conducts needs assessments and market surveys, tours properties, builds occupancy-cost and lease-comparison financial analyses, negotiates lease economics and terms (rent, TI, free rent, options), and manages renewals, relocations, and expansions; delivers stay-vs-go and comparative lease analyses.",
+        "skills": "Lease economics and net-effective-rent modeling in Excel, market knowledge, negotiation, business development and prospecting, client relationship management, tenacity and communication.",
+        "comp": "Typical structure: predominantly commission-based (often a draw against commissions early on); brokers earn splits of lease commissions tied to executed deals, so income is variable and builds with a client pipeline. Any range is typical and cyclical.",
+        "notes": "Relationship- and hustle-driven. Strong tenant reps build a repeatable pipeline of occupier clients and win on both market data and negotiation; early years are lean until the book matures.",
+        "tags": [
+          "leasing",
+          "tenant-representation",
+          "broker"
+        ]
+      },
+      {
+        "title": "Landlord / Agency Leasing Broker — Leasing",
+        "category": "leasing",
+        "responsibilities": "Represents building owners to lease vacant space; markets availabilities, canvasses and courts prospective tenants and their brokers, sets and advises on asking rents and concessions, negotiates leases on the owner's behalf, and reports on leasing velocity and market conditions; produces marketing materials, availability reports, and deal-approval analyses for ownership.",
+        "skills": "Market and submarket expertise, lease negotiation, marketing and canvassing, relationship management with tenant-rep brokers, financial analysis of deal economics for ownership, communication.",
+        "comp": "Typical structure: commission-based (sometimes with a base or draw on institutional assignments); brokers earn commission splits on executed leases across an assigned portfolio of buildings. Income is variable and tied to leasing activity — ranges are typical only.",
+        "notes": "Often assignment-driven through owner relationships. Strong agency brokers keep buildings leased ahead of the market and become trusted advisors to institutional owners across their portfolios.",
+        "tags": [
+          "leasing",
+          "agency-leasing",
+          "landlord-rep",
+          "broker"
+        ]
+      },
+      {
+        "title": "Leasing Analyst / Associate — Leasing",
+        "category": "leasing",
+        "responsibilities": "Supports leasing brokers with market research, availability and comp tracking, tour books, and marketing materials; builds lease-economics and net-effective-rent analyses and stacking plans; maintains prospect and pipeline databases; drafts proposals and deal summaries and assists through lease execution.",
+        "skills": "Excel lease modeling, CoStar/market research, PowerPoint/marketing production, organization, attention to detail, communication; developing negotiation and relationship skills.",
+        "comp": "Typical structure: base salary plus discretionary bonus, or a base/draw with a small share of team commissions as the associate begins contributing to deals. Broadly modest early and cyclical — treat figures as typical.",
+        "notes": "Common on-ramp to a production leasing career. Strong analysts master lease math and market data quickly and start building broker relationships, positioning for a commission-earning seat.",
+        "tags": [
+          "leasing",
+          "analyst",
+          "associate"
+        ]
+      },
+      {
+        "title": "Analyst — Debt & Structured Finance / Mortgage Banking",
+        "category": "debt",
+        "responsibilities": "Underwrites loan requests: models property cash flows, sizes debt to DSCR/debt-yield/LTV constraints, and analyzes sponsor and market data; prepares loan offering memoranda and lender packages; builds sources-and-uses and returns analysis; canvasses lenders (banks, agencies, life companies, debt funds, CMBS) for quotes and maintains term-sheet comparison grids through closing.",
+        "skills": "Excel debt sizing and cash-flow modeling, Argus, understanding of loan structures and lender types, market/comps research, OM and lender-package production, attention to detail.",
+        "comp": "Typical structure: base salary plus discretionary bonus tied to team origination volume; on production-oriented desks bonuses scale with closed loan volume. Cyclical and rate-sensitive — figures are typical, not fixed.",
+        "notes": "Entry into debt brokerage / mortgage banking. Strong analysts understand what makes a deal financeable across capital sources and produce clean, credible lender packages; the path leads toward origination.",
+        "tags": [
+          "debt",
+          "structured-finance",
+          "mortgage-banking",
+          "analyst"
+        ]
+      },
+      {
+        "title": "Associate / VP — Debt & Structured Finance",
+        "category": "debt",
+        "responsibilities": "Leads underwriting and lender process on active financings; structures debt and equity requests, manages the lender-quote process and term-sheet negotiation, coordinates due diligence and closing, and manages analysts; VPs increasingly originate assignments and manage borrower (sponsor) relationships alongside senior producers.",
+        "skills": "Advanced debt structuring, lender relationship management, negotiation of loan terms, deal-process and closing management, client communication, team leadership.",
+        "comp": "Typical structure: base plus performance bonus at the associate level, shifting toward commission/production splits as a VP originates; comp rises with closed volume and is cyclical and rate-sensitive. Ranges are typical only.",
+        "notes": "Execution-to-origination transition. Strong performers own the lender relationships and the closing process and begin bringing in their own borrower clients — the gate to becoming a producer.",
+        "tags": [
+          "debt",
+          "structured-finance",
+          "associate",
+          "vice-president"
+        ]
+      },
+      {
+        "title": "Originator / Mortgage Banker — Debt & Structured Finance",
+        "category": "debt",
+        "responsibilities": "Producer who sources financing assignments from property owners/sponsors and places debt (and sometimes equity) with capital sources; advises on capital structure, secures and negotiates the best terms, and manages relationships on both the borrower and lender sides; quarterbacks execution to closing and maintains servicing/correspondent relationships (e.g., agency or life-company lending) where applicable.",
+        "skills": "Origination and business development, deep capital-markets and lender knowledge, structuring and negotiation, borrower and lender relationship management, market judgment.",
+        "comp": "Typical structure: primarily commission-based on origination fees per the firm/team split, sometimes with a modest base or draw; correspondent/servicing arrangements can add recurring income. Highly variable and rate-cycle-sensitive — ranges are typical only.",
+        "notes": "The revenue engine of mortgage banking. Distinguished by a deep, loyal sponsor book and lender relationships that let them place debt reliably even in tight markets.",
+        "tags": [
+          "debt",
+          "mortgage-banking",
+          "originator",
+          "producer"
+        ]
+      },
+      {
+        "title": "Underwriter — Debt & Structured Finance",
+        "category": "debt",
+        "responsibilities": "Evaluates and sizes loan requests within a lender's or intermediary's parameters: analyzes property cash flow, rent rolls, and market data; stress-tests DSCR, debt yield, and LTV; assesses sponsor strength and collateral; prepares underwriting narratives and loan approval packages for credit committee; identifies risks and structures mitigants and covenants.",
+        "skills": "Rigorous cash-flow and debt-sizing modeling, Argus, credit and risk analysis, knowledge of loan documents and structures, clear written narratives, judgment and thoroughness.",
+        "comp": "Typical structure: base salary plus discretionary bonus tied to individual and platform performance; more salary-weighted and less commission-driven than origination roles, with steadier year-to-year comp. Ranges are typical only.",
+        "notes": "Risk-and-analysis backbone of lending. Strong underwriters balance getting good deals done with protecting credit quality, and are trusted to flag risk early; a path toward chief underwriter or credit leadership.",
+        "tags": [
+          "debt",
+          "underwriting",
+          "structured-finance"
+        ]
+      },
+      {
+        "title": "Credit Analyst — Debt & Structured Finance",
+        "category": "debt",
+        "responsibilities": "Assesses borrower and guarantor creditworthiness and portfolio risk for a lender; spreads sponsor financials, analyzes global cash flow and contingent liabilities, monitors covenant compliance and loan performance, prepares credit memos and risk ratings, and supports credit committee decisions and portfolio surveillance.",
+        "skills": "Financial statement and global cash-flow analysis, credit and risk-rating frameworks, loan documentation, portfolio monitoring, precise written analysis, attention to detail.",
+        "comp": "Typical structure: base salary plus discretionary bonus; salary-weighted and steadier than production roles, scaling with seniority and institution. Figures are typical, not firm-specific.",
+        "notes": "Institutional risk function distinct from deal origination. Strong credit analysts see risk others miss and communicate it clearly; a path toward senior credit officer and risk-management leadership.",
+        "tags": [
+          "debt",
+          "credit-analysis",
+          "risk",
+          "underwriting"
+        ]
+      },
+      {
+        "title": "Acquisitions Analyst — Principal / Investment",
+        "category": "acquisitions",
+        "responsibilities": "Screens and underwrites potential investments for a principal (owner/investor): builds acquisition models and returns analysis (IRR, equity multiple, cash-on-cash), reviews offering memoranda, analyzes rent rolls, leases, and market comps, and prepares investment committee (IC) memos; supports due diligence, financing analysis, and closing on deals that advance.",
+        "skills": "Advanced Excel acquisition modeling, Argus, returns and waterfall analysis, market research, due-diligence coordination, IC memo writing, strong analytical judgment and attention to detail.",
+        "comp": "Typical structure: base salary plus discretionary annual bonus tied to individual and fund/company performance; principal-side bonuses are generally more stable than brokerage but vary with deal flow and firm. Some platforms introduce carried-interest exposure at more senior levels. Ranges are typical only.",
+        "notes": "Core entry to the buy side. Strong analysts underwrite quickly and skeptically, understand what drives value, and write crisp IC memos; the path leads toward deal leadership and, eventually, carry.",
+        "tags": [
+          "acquisitions",
+          "principal",
+          "analyst",
+          "buy-side"
+        ]
+      },
+      {
+        "title": "Acquisitions Associate / VP — Principal / Investment",
+        "category": "acquisitions",
+        "responsibilities": "Leads deal underwriting and due diligence; sources and screens opportunities through broker and market relationships, negotiates purchase terms and financing, and drives the deal through IC approval and closing; manages analysts, coordinates legal/lender/third-party workstreams, and helps shape business plans handed to asset management; VPs increasingly own sourcing and IC presentation.",
+        "skills": "Deal sourcing and broker relationships, advanced modeling and structuring, negotiation, due-diligence and closing management, IC presentation, team leadership.",
+        "comp": "Typical structure: base plus larger performance bonus; at the VP level many platforms add carried-interest / promote participation tied to fund performance, making the upside long-dated. Comp is firm- and cycle-dependent — ranges are typical only.",
+        "notes": "Where sourcing and judgment start to matter as much as modeling. Strong performers build deal flow, win at IC, and set up assets to hit their business plan; carry becomes a growing share of the opportunity.",
+        "tags": [
+          "acquisitions",
+          "principal",
+          "associate",
+          "vice-president",
+          "buy-side"
+        ]
+      },
+      {
+        "title": "Asset Manager — Principal / Investment",
+        "category": "asset management",
+        "responsibilities": "Owns performance of assets after acquisition: executes the business plan, oversees property managers and leasing brokers, drives NOI through leasing and expense management, manages capital projects and budgets, handles financing/refinancing and lender relationships, prepares valuations, hold/sell analysis, and investor reporting, and leads the disposition process at exit.",
+        "skills": "Business-plan execution, Argus valuation and budget/reforecast modeling, leasing and negotiation oversight, capital-project management, investor and lender reporting, cross-functional leadership and communication.",
+        "comp": "Typical structure: base salary plus annual bonus tied to portfolio performance versus plan; senior asset managers at investment firms often participate in carried interest/promote. Generally steadier than brokerage, varying by firm and portfolio — ranges are typical only.",
+        "notes": "Turns underwriting into realized returns. Strong asset managers are proactive value-creators, not caretakers — they hit or beat the business plan and time dispositions well. Common path into portfolio management or investment leadership.",
+        "tags": [
+          "asset-management",
+          "principal",
+          "buy-side"
+        ]
+      },
+      {
+        "title": "Portfolio Manager — Principal / Investment",
+        "category": "asset management",
+        "responsibilities": "Manages performance and strategy of a fund or portfolio in aggregate: sets allocation, leverage, and diversification strategy, oversees acquisitions/dispositions pacing and asset-management priorities, manages fund-level liquidity, leverage, and returns, and leads investor relations, capital raising support, and fund reporting; balances individual asset decisions against overall portfolio and investor objectives.",
+        "skills": "Portfolio construction and strategy, fund-level financial and returns modeling, risk and leverage management, capital markets fluency, investor relations, executive judgment and communication.",
+        "comp": "Typical structure: base salary plus significant performance bonus and carried-interest / promote tied to fund returns; a senior, long-dated-upside role where comp is heavily performance- and firm-dependent. Ranges are typical only.",
+        "notes": "Strategic seat accountable to investors for the whole book. Strong PMs allocate capital well across cycles, manage risk and leverage prudently, and deliver target returns; often a track toward CIO/fund-leadership roles.",
+        "tags": [
+          "portfolio-management",
+          "asset-management",
+          "principal",
+          "buy-side"
+        ]
+      },
+      {
+        "title": "Development Manager — Principal / Investment",
+        "category": "development",
+        "responsibilities": "Leads ground-up or major redevelopment projects from concept through delivery and lease-up: manages entitlements and permitting, design and consultant teams, budgets and development pro formas, GC/contractor selection and construction oversight, financing draws, and project schedule; coordinates leasing and stabilization and reports to ownership/investors on cost, schedule, and returns.",
+        "skills": "Development pro forma modeling, entitlement and permitting process, construction and schedule management, budget and draw management, consultant/GC coordination, problem-solving under pressure, stakeholder communication.",
+        "comp": "Typical structure: base salary plus annual and often project-completion bonus tied to delivering on budget/schedule; at investment/developer firms senior roles may include promote/profit participation on projects. Firm- and project-dependent — ranges are typical only.",
+        "notes": "Blends real estate finance with hands-on execution and risk. Strong development managers deliver on time and on budget while managing entitlement and construction risk; a path toward head of development or principal-level roles.",
+        "tags": [
+          "development",
+          "principal",
+          "project-management",
+          "buy-side"
+        ]
+      }
+    ]
+  }
+}

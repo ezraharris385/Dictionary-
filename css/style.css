@@ -108,6 +108,7 @@ label.fld > span {
 .card + .card { margin-top: 12px; }
 .card.clickable { cursor: pointer; transition: border-color 0.15s, transform 0.1s; }
 .card.clickable:hover { border-color: var(--teal); transform: translateY(-1px); }
+.card.sel { border-color: var(--teal); box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.35) inset; }
 
 /* ---- layout ---- */
 #app { display: flex; min-height: 100vh; }

@@ -174,6 +174,7 @@
   async function startCloudSession() {
     try {
       const boot = await Cloud.bootstrap();
+      if (boot.needsSetup) { showPlanChooser(boot.displayName); return; }
       Store.cloudSession(Cloud.currentUser().id, boot.displayName);
       Store.seedCloud(boot.sections, boot.pins, boot.settings);
       Store.setOnChange((op) => Cloud.mirror(op));
@@ -183,6 +184,76 @@
       await Cloud.signOut();
       showCloudAuth();
     }
+  }
+
+  // First-run: pick plan (Solo/Team) + content (Blank/Preloaded), create the workspace.
+  async function showPlanChooser(displayName) {
+    const packSum = await Content.summary();
+    const packLine = packSum
+      ? `Comes loaded with ${packSum.total} curated CRE entries (${packSum.counts.terms} definitions, ${packSum.counts.formulas} formulas, ${packSum.counts.companies} companies, ${packSum.counts.markets} markets, ${packSum.counts.roles} roles).`
+      : 'Comes loaded with a curated CRE starter library.';
+    document.body.innerHTML = `
+      <div id="loginScreen">
+        <div class="login-card" style="max-width:520px">
+          <img class="biglogo" src="assets/logo.svg" alt="">
+          <h1>Set up your Dex</h1>
+          <div class="tagline">Welcome, ${esc(displayName)}. Choose how your workspace starts.</div>
+          <div style="text-align:left">
+            <div class="small" style="color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin:6px 0">1 · Team size</div>
+            <div class="grid cols2" id="planPick" style="gap:8px"></div>
+            <div class="small" style="color:var(--muted);text-transform:uppercase;letter-spacing:.05em;font-weight:700;margin:14px 0 6px">2 · Content</div>
+            <div class="grid cols2" id="seedPick" style="gap:8px"></div>
+          </div>
+          <button class="btn primary" id="createWsBtn" style="width:100%;margin-top:18px">Create my workspace</button>
+          <button class="btn ghost" id="signOutBtn" style="width:100%;margin-top:6px">Sign out</button>
+        </div>
+      </div>
+      <div id="toastRoot"></div>`;
+
+    let plan = 'solo';
+    let seeded = false;
+    const planOpts = [
+      { v: 'solo', t: '👤 Solo', d: 'Just you. One seat.' },
+      { v: 'team', t: '👥 Team', d: 'Invite people to share one library.' }
+    ];
+    const seedOpts = [
+      { v: false, t: '📄 Blank', d: 'Start empty and build it yourself.' },
+      { v: true, t: '📚 Preloaded', d: packLine }
+    ];
+    const paint = () => {
+      $$('#planPick .card').forEach((c) => c.classList.toggle('sel', c.dataset.v === plan));
+      $$('#seedPick .card').forEach((c) => c.classList.toggle('sel', (c.dataset.v === 'true') === seeded));
+    };
+    const pp = $('#planPick');
+    for (const o of planOpts) {
+      const c = el(`<div class="card clickable" data-v="${o.v}" style="text-align:left"><b>${o.t}</b><div class="small muted">${esc(o.d)}</div></div>`);
+      c.addEventListener('click', () => { plan = o.v; paint(); });
+      pp.appendChild(c);
+    }
+    const sp = $('#seedPick');
+    for (const o of seedOpts) {
+      const c = el(`<div class="card clickable" data-v="${o.v}" style="text-align:left"><b>${o.t}</b><div class="small muted">${esc(o.d)}</div></div>`);
+      c.addEventListener('click', () => { seeded = o.v; paint(); });
+      sp.appendChild(c);
+    }
+    paint();
+
+    $('#signOutBtn').addEventListener('click', async () => { await Cloud.signOut(); showCloudAuth(); });
+    $('#createWsBtn').addEventListener('click', async () => {
+      const btn = $('#createWsBtn');
+      btn.disabled = true; btn.textContent = 'Creating…';
+      try {
+        await Cloud.createWorkspace({ name: `${displayName}'s Dex`, plan });
+        if (seeded) {
+          btn.textContent = 'Loading starter content…';
+          await Cloud.seedEntries(await Content.rows(), (d, t) => { btn.textContent = `Loading content… ${d}/${t}`; });
+        }
+        await startCloudSession();
+      } catch (err) {
+        toast(err.message, 'err');
+        btn.disabled = false; btn.textContent = 'Create my workspace';
+      }
+    });
   }
 
   function showLogin() {
@@ -240,26 +311,43 @@
     $('#cancelBtn', m).addEventListener('click', closeModal);
   }
 
-  function promptNewProfile() {
+  async function promptNewProfile() {
+    const packSum = await Content.summary();
     const m = openModal(`
       <h2>New profile</h2>
       <label class="fld"><span>Name</span><input class="input" id="nameIn" placeholder="Ezra"></label>
       <label class="fld"><span>PIN (optional, for lock)</span>
         <input class="input" id="pinIn" type="password" inputmode="numeric" placeholder="4+ digits">
       </label>
+      <span style="display:block;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin-bottom:5px">Start with</span>
+      <div class="grid cols2" id="seedPick" style="gap:8px;margin-bottom:6px">
+        <div class="card clickable sel" data-v="false" style="text-align:left"><b>📄 Blank</b><div class="small muted">Empty — build it yourself.</div></div>
+        <div class="card clickable" data-v="true" style="text-align:left"><b>📚 Preloaded</b><div class="small muted">${packSum ? esc(packSum.total + ' curated CRE entries') : 'Curated CRE starter library'}</div></div>
+      </div>
       <div class="actions">
         <button class="btn" id="cancelBtn">Cancel</button>
         <button class="btn primary" id="okBtn">Create</button>
       </div>`);
+    let seeded = false;
+    $$('#seedPick .card', m).forEach((c) => c.addEventListener('click', () => {
+      seeded = c.dataset.v === 'true';
+      $$('#seedPick .card', m).forEach((x) => x.classList.toggle('sel', x === c));
+    }));
     $('#okBtn', m).addEventListener('click', async () => {
       const name = $('#nameIn', m).value.trim();
       if (!name) return toast('Give your profile a name.', 'err');
+      const btn = $('#okBtn', m);
+      btn.disabled = true; btn.textContent = 'Creating…';
       try {
         const p = await Store.createProfile(name, $('#pinIn', m).value.trim());
         await Store.login(p.id, $('#pinIn', m).value.trim());
+        if (seeded) {
+          btn.textContent = 'Loading content…';
+          await Content.seedLocal();
+        }
         closeModal();
         showApp();
-      } catch (e) { toast(e.message, 'err'); }
+      } catch (e) { toast(e.message, 'err'); btn.disabled = false; btn.textContent = 'Create'; }
     });
     $('#cancelBtn', m).addEventListener('click', closeModal);
   }
@@ -1331,7 +1419,7 @@
         <h3 style="margin-bottom:10px">☁️ Workspace — ${esc(Cloud.currentWorkspace().name)}</h3>
         <div class="small muted" style="margin-bottom:10px">Your role: <b>${esc(Cloud.currentRole() || '')}</b>. Everyone below shares this library across all their devices.</div>
         <div id="memberList" class="small muted">Loading members…</div>
-        ${Cloud.currentRole() === 'owner' ? `
+        ${Cloud.currentRole() === 'owner' && Cloud.currentWorkspace().plan === 'team' ? `
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;align-items:flex-end">
           <label class="fld" style="flex:2;min-width:180px;margin:0"><span>Invite by email</span>
             <input class="input" id="invEmail" type="email" placeholder="teammate@firm.com"></label>
@@ -1340,7 +1428,13 @@
           <button class="btn primary" id="invBtn">Invite</button>
         </div>
         <div class="small muted" style="margin-top:8px">They sign up with that email at this same site URL and land in your workspace automatically.</div>
-        <div id="inviteList" style="margin-top:8px"></div>` : ''}
+        <div id="inviteList" style="margin-top:8px"></div>`
+        : Cloud.currentRole() === 'owner' ? `<div class="small muted" style="margin-top:10px">👤 Solo plan — upgrade to Team in <b>Plan &amp; billing</b> below to invite people.</div>` : ''}
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom:10px">💳 Plan & billing</h3>
+        <div id="planPanel" class="small muted">Loading plan…</div>
       </div>` : ''}
 
       <div class="card">
@@ -1440,7 +1534,80 @@
       });
     }
 
-    if (isCloud()) loadWorkspacePanel();
+    if (isCloud()) { loadWorkspacePanel(); renderPlanPanel(); }
+  }
+
+  async function renderPlanPanel() {
+    const panel = $('#planPanel');
+    if (!panel) return;
+    const ws = Cloud.currentWorkspace();
+    const isOwner = Cloud.currentRole() === 'owner';
+    const planNames = { solo: '👤 Solo', team: '👥 Team' };
+    let seatLine = '';
+    try {
+      const [members, invites] = await Promise.all([Cloud.listMembers(), Cloud.listInvites()]);
+      seatLine = `${members.length + invites.length} of ${ws.seat_limit} seats used`;
+    } catch { seatLine = `${ws.seat_limit} seat${ws.seat_limit === 1 ? '' : 's'}`; }
+
+    const packSum = await Content.summary();
+    panel.innerHTML = `
+      <div style="margin-bottom:8px">
+        Current plan: <b>${planNames[ws.plan] || ws.plan}</b>
+        <span class="chip ${ws.subscription_status === 'active' ? 'teal' : ''}">${esc(ws.subscription_status)}</span>
+        ${ws.seeded ? '<span class="chip indigo">📚 preloaded</span>' : ''}
+      </div>
+      <div style="margin-bottom:10px">${esc(seatLine)}</div>`;
+    if (!isOwner) {
+      panel.innerHTML += '<div>Only the owner can change the plan or billing.</div>';
+      return;
+    }
+
+    // load starter content (if not already seeded)
+    if (!ws.seeded && packSum) {
+      const loadCard = el(`<div style="margin-bottom:12px">
+        <button class="btn" id="loadPackBtn">📚 Load ${packSum.total}-entry CRE starter pack into this workspace</button>
+        <div class="small muted" style="margin-top:4px">One-time. Adds curated definitions, formulas, companies, markets & roles you can edit or delete.</div></div>`);
+      loadCard.querySelector('#loadPackBtn').addEventListener('click', async (e) => {
+        if (!confirm(`Add ${packSum.total} starter entries to this workspace?`)) return;
+        const b = e.target; b.disabled = true;
+        try {
+          await Cloud.seedEntries(await Content.rows(), (d, t) => { b.textContent = `Loading… ${d}/${t}`; });
+          toast('Starter pack loaded ✓ — refreshing…', 'ok');
+          startCloudSession();
+        } catch (err) { toast(err.message, 'err'); b.disabled = false; b.textContent = 'Load starter pack'; }
+      });
+      panel.appendChild(loadCard);
+    }
+
+    // plan changes: Stripe if configured, else manual owner/dev control
+    if (Cloud.stripeConfigured()) {
+      const buy = el(`<div style="display:flex;gap:8px;flex-wrap:wrap">
+        ${ws.plan !== 'solo' ? '<button class="btn" data-plan="solo">Switch to Solo</button>' : ''}
+        ${ws.plan !== 'team' ? '<button class="btn primary" data-plan="team">Upgrade to Team (checkout)</button>' : ''}
+      </div>`);
+      buy.querySelectorAll('[data-plan]').forEach((b) => b.addEventListener('click', async () => {
+        try { await Cloud.startCheckout(b.dataset.plan); }
+        catch (err) { toast(err.message, 'err'); }
+      }));
+      panel.appendChild(buy);
+    } else {
+      const manual = el(`<div>
+        <div class="small muted" style="margin-bottom:6px">Stripe isn't configured yet — as owner you can set the plan manually (for testing or comps). Add Stripe price IDs in <span class="mono">js/config.js</span> to sell plans automatically.</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end">
+          <label class="fld" style="margin:0"><span>Plan</span>
+            <select class="input" id="planSel"><option value="solo" ${ws.plan === 'solo' ? 'selected' : ''}>Solo</option><option value="team" ${ws.plan === 'team' ? 'selected' : ''}>Team</option></select></label>
+          <label class="fld" style="margin:0"><span>Seats</span><input class="input" id="seatsIn" type="number" min="1" value="${ws.seat_limit}" style="width:90px"></label>
+          <button class="btn primary" id="setPlanBtn">Apply</button>
+        </div></div>`);
+      manual.querySelector('#setPlanBtn').addEventListener('click', async () => {
+        try {
+          await Cloud.setPlan($('#planSel', manual).value, Number($('#seatsIn', manual).value) || 1);
+          toast('Plan updated ✓', 'ok');
+          renderPlanPanel();
+        } catch (err) { toast(err.message, 'err'); }
+      });
+      panel.appendChild(manual);
+    }
   }
 
   async function loadWorkspacePanel() {

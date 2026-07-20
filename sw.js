@@ -1,5 +1,5 @@
 /* DealDex service worker — caches the app shell so it works offline / as an installed app. */
-const CACHE = 'dealdex-v2';
+const CACHE = 'dealdex-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -7,9 +7,11 @@ const ASSETS = [
   './js/config.js',
   './js/store.js',
   './js/cloud.js',
+  './js/content.js',
   './js/charts.js',
   './js/ai.js',
   './js/app.js',
+  './content/cre-starter-pack.json',
   './assets/logo.svg',
   './manifest.webmanifest'
 ];

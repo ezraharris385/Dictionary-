@@ -15,11 +15,13 @@ Total time: **about 15 minutes.** Everything stays on free tiers.
 2. **New project** → name it `dealdex` → set a strong database password (save it somewhere — you rarely need it again) → pick the region closest to you → **Create**.
 3. Wait ~2 minutes while it provisions.
 
-## 2. Create the database tables (~2 min)
+## 2. Create the database tables (~3 min)
 
 1. In the project's left sidebar: **SQL Editor** → **New query**.
-2. Open [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql) from this repo, copy the **entire file**, paste it in, hit **Run**.
-3. You should see "Success. No rows returned." That's your whole schema: workspaces, members, entries, invites, and the security rules.
+2. Open [`supabase/migrations/0001_init.sql`](supabase/migrations/0001_init.sql) from this repo, copy the **entire file**, paste it in, hit **Run**. ("Success. No rows returned.")
+3. New query again → paste all of [`supabase/migrations/0002_plans.sql`](supabase/migrations/0002_plans.sql) → **Run**. This adds the paid tiers (plan, seats, seeded flag) and the seat-limit enforcement.
+
+That's your whole schema: workspaces with plans, members, entries, invites, seat limits, and the security rules.
 
 ## 3. Deploy the Dexter AI proxy (~4 min)
 
@@ -65,6 +67,29 @@ In Supabase: **Authentication → Sign In / Up (or Settings)**:
 4. Sign in from any other device — same library, live.
 
 ---
+
+## 7. Selling plans (optional — Stripe)
+
+DealDex ships with two product levers you can price however you like:
+
+- **Team size:** Solo (1 seat, no invites) vs Team (multiple seats).
+- **Content:** Blank vs Preloaded (the ~190-entry CRE starter pack seeded in on creation).
+
+New users pick these on the sign-up screen. **Even with no payment system, it works** — as the workspace owner you can set any workspace's plan by hand in **Settings → Plan & billing** (great for testing, comps, or running an invite-only beta).
+
+To take real payments automatically:
+
+1. Create a [Stripe](https://stripe.com) account → **Products**: make a "DealDex Team" product with a recurring price. Copy its **Price ID** (`price_...`).
+2. Deploy the two billing functions the same way you deployed `dexter` (Edge Functions → Via Editor):
+   - `checkout` — from [`supabase/functions/checkout/index.ts`](supabase/functions/checkout/index.ts)
+   - `stripe-webhook` — from [`supabase/functions/stripe-webhook/index.ts`](supabase/functions/stripe-webhook/index.ts)
+3. Add secrets (Edge Functions → Secrets): `STRIPE_SECRET_KEY` (`sk_...`), `STRIPE_WEBHOOK_SECRET` (`whsec_...`, from the next step), and `STRIPE_TEAM_PRICE_ID` (the `price_...` from step 1).
+4. In Stripe → **Developers → Webhooks → Add endpoint**: URL = `https://<project>.supabase.co/functions/v1/stripe-webhook`, events = `checkout.session.completed` and `customer.subscription.*`. Copy the signing secret into `STRIPE_WEBHOOK_SECRET`.
+5. In [`js/config.js`](js/config.js), fill `stripePrices.team` with your Price ID.
+
+Now the plan panel shows an **Upgrade to Team (checkout)** button; paying flips the workspace to Team automatically via the webhook. Pricing and packaging (what Solo vs Team vs Preloaded cost) is entirely yours to set in Stripe.
+
+> Payments involve real money, taxes, and terms — set your own pricing, refund, and terms-of-service policy before charging anyone.
 
 ## FAQ
 

@@ -182,6 +182,16 @@ const Store = (() => {
     return entry;
   }
 
+  // Add without saving/emitting per entry — for bulk seeding. Caller calls save().
+  function addQuiet(section, entry) {
+    const d = getData();
+    entry.id = entry.id || uid();
+    entry.created = entry.created || now();
+    entry.updated = now();
+    d[section].push(entry);
+    return entry;
+  }
+
   function update(section, id, patch) {
     const e = get(section, id);
     if (!e) return null;
@@ -329,7 +339,7 @@ const Store = (() => {
     SECTIONS, uid, now,
     listProfiles, createProfile, login, logout, currentProfile, deleteProfile, resetCache,
     cloudSession, seedCloud, setOnChange,
-    list, get, add, update, remove,
+    list, get, add, addQuiet, update, remove,
     togglePin, isPinned,
     chatHistory, pushChat, clearChat,
     settings, saveSettings,
